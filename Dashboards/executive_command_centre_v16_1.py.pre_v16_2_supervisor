@@ -1,0 +1,696 @@
+from __future__ import annotations
+
+import json
+import os
+import signal
+import sqlite3
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+import pandas as pd
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parent.parent
+EXPORTS = ROOT / "Exports"
+REPORTS = ROOT / "Reports"
+LOGS = ROOT / "Logs"
+LAUNCHERS = ROOT / "Launchers"
+EXPORTS.mkdir(exist_ok=True)
+REPORTS.mkdir(exist_ok=True)
+LOGS.mkdir(exist_ok=True)
+
+REGISTRY_PATH = EXPORTS / "command_centre_engine_registry_v16_1.json"
+ACTIVITY_LOG = LOGS / "command_centre_activity_v16_1_1.log"
+SCANNER_LOCK = ROOT / ".betfair_scanner_v14_7.lock"
+
+st.set_page_config(
+    page_title="Betfair Executive Command Centre",
+    page_icon="🐎",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+ENGINE_DEFINITIONS = [
+    {
+        "key": "scanner",
+        "label": "Market Scanner Engine",
+        "short": "Scanner",
+        "description": "Collects live market snapshots and candidates.",
+        "commands": [[sys.executable, "betfair_edge_bot.py"]],
+        "kind": "process",
+        "safe_stop": True,
+        "critical": True,
+    },
+    {
+        "key": "market_summary",
+        "label": "Market Summary",
+        "short": "Market Summary",
+        "description": "Rebuilds confidence/execution/paper visibility outputs.",
+        "commands": [
+            [sys.executable, "Engines/paper_trade_visibility_bridge_v14_9.py"],
+            ["Rebuild_v14_9_Paper_Visibility.bat"],
+        ],
+        "kind": "oneshot",
+        "safe_stop": False,
+        "critical": False,
+    },
+    {
+        "key": "health_check",
+        "label": "Health Check Service",
+        "short": "Health Check",
+        "description": "Runs syntax, file, structure and data-health checks.",
+        "commands": [[sys.executable, "Verify_v15_0.py"], ["Verify_v15_1.bat"], ["Verify_v16_0_2.bat"]],
+        "kind": "oneshot",
+        "safe_stop": False,
+        "critical": False,
+    },
+    {
+        "key": "trade_replay",
+        "label": "Trade Replay Engine",
+        "short": "Trade Replay",
+        "description": "Rebuilds replay/archetype outputs from stored data.",
+        "commands": [["Run_v14_3_Behavioural_Replay.bat"], ["Launch_v14_3_Behavioural_Archetype_Dashboard.bat"]],
+        "kind": "oneshot_bat",
+        "safe_stop": False,
+        "critical": False,
+    },
+    {
+        "key": "regional_collection",
+        "label": "Regional Collection",
+        "short": "Regional",
+        "description": "Rebuilds regional AUS/UK research outputs where available.",
+        "commands": [["run_v14_2_regional_collection_mode.bat"], ["APPLY_v14_2_REGIONAL_COLLECTION_PATCH.bat"]],
+        "kind": "oneshot_bat",
+        "safe_stop": False,
+        "critical": False,
+    },
+    {
+        "key": "adaptive_paper",
+        "label": "Adaptive Paper Trader",
+        "short": "Paper Trader",
+        "description": "Rebuilds adaptive simulated paper-trading outputs.",
+        "commands": [["Run_v14_6_Adaptive_Live_Paper_Trading.bat"], ["Launch_v14_6_Adaptive_Live_Paper_Trading_Dashboard.bat"]],
+        "kind": "oneshot_bat",
+        "safe_stop": False,
+        "critical": False,
+    },
+    {
+        "key": "api_compliance",
+        "label": "API Compliance Guard",
+        "short": "Compliance",
+        "description": "Checks API safety status and projection-risk logs.",
+        "commands": [["Verify_v14_7.bat"], [sys.executable, "Engines/api_compliance_impact_analysis_v14_7.py"]],
+        "kind": "oneshot",
+        "safe_stop": False,
+        "critical": True,
+    },
+]
+
+
+def inject_css() -> None:
+    st.markdown(
+        """
+        <style>
+        :root { --bg:#050b12; --panel:#0d1724; --panel2:#111f30; --line:#243446; --text:#e9f2ff; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --blue:#38bdf8; --purple:#a855f7; }
+        .stApp { background: radial-gradient(circle at top left, #102038 0, #050b12 42%, #020617 100%) !important; color: var(--text) !important; }
+        [data-testid="stSidebar"] { background: linear-gradient(180deg, #07111f, #020617) !important; border-right: 1px solid #1f2937; }
+        [data-testid="stSidebar"] * { color: #dbeafe; }
+        [data-testid="stHeader"] { background: rgba(2, 6, 23, 0.45) !important; }
+        .block-container { padding-top: 1.2rem; padding-bottom: 2rem; }
+        h1, h2, h3 { color: #f8fafc !important; letter-spacing: -0.02em; }
+        .metric-card, .engine-card, .intel-card, .alert-card { background: linear-gradient(180deg, rgba(17,31,48,.96), rgba(8,18,30,.96)); border: 1px solid #26384c; border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 30px rgba(0,0,0,.28); }
+        .metric-label { color:#94a3b8; font-size:.82rem; text-transform:uppercase; letter-spacing:.06em; }
+        .metric-value { font-size:1.75rem; font-weight:750; color:#e5f2ff; margin-top:4px; }
+        .metric-sub { color:#94a3b8; font-size:.82rem; margin-top:4px; }
+        .green { color:#22c55e !important; } .red { color:#ef4444 !important; } .amber { color:#f59e0b !important; } .blue { color:#38bdf8 !important; } .purple { color:#a855f7 !important; }
+        .engine-row { background: rgba(15,23,42,.82); border: 1px solid #26384c; border-radius: 12px; padding: 10px 11px; margin-bottom: 10px; }
+        .engine-title { font-weight:700; color:#f8fafc; }
+        .engine-desc { color:#94a3b8; font-size:.78rem; line-height:1.25rem; }
+        .status-pill { display:inline-block; padding:4px 9px; border-radius:999px; font-weight:800; font-size:.74rem; margin-bottom:7px; border:1px solid rgba(255,255,255,.15); }
+        .pill-running { background:rgba(34,197,94,.16); color:#4ade80; border-color:rgba(34,197,94,.5); }
+        .pill-stopped { background:rgba(239,68,68,.14); color:#f87171; border-color:rgba(239,68,68,.45); }
+        .pill-ready { background:rgba(56,189,248,.14); color:#7dd3fc; border-color:rgba(56,189,248,.45); }
+        .pill-error { background:rgba(245,158,11,.14); color:#fbbf24; border-color:rgba(245,158,11,.45); }
+        .summary-box { background: linear-gradient(135deg, rgba(16,185,129,.16), rgba(59,130,246,.10)); border:1px solid rgba(34,197,94,.35); border-radius:18px; padding:20px; margin:14px 0 18px 0; }
+        .summary-main { font-size:1.35rem; font-weight:750; color:#86efac; }
+        .summary-detail { margin-top:7px; color:#dbeafe; font-size:1.02rem; }
+        .danger-box { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); border-radius:14px; padding:14px; color:#fecaca; }
+        .soft-box { background:rgba(15,23,42,.75); border:1px solid #26384c; border-radius:14px; padding:14px; color:#dbeafe; }
+        .stButton > button { border-radius:10px !important; border:1px solid #334155 !important; background:#111827 !important; color:#e5e7eb !important; font-weight:700 !important; }
+        .stButton > button:hover { border-color:#60a5fa !important; color:#ffffff !important; background:#1f2937 !important; }
+        div[data-testid="stMetric"] { background: linear-gradient(180deg, rgba(17,31,48,.96), rgba(8,18,30,.96)); border: 1px solid #26384c; border-radius: 16px; padding: 14px; }
+        div[data-testid="stMetricLabel"] { color:#94a3b8 !important; }
+        div[data-testid="stMetricValue"] { color:#e5f2ff !important; }
+        .stDataFrame { background:#0f172a; border-radius:12px; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def log(msg: str) -> None:
+    stamp = datetime.now(timezone.utc).isoformat()
+    try:
+        with ACTIVITY_LOG.open("a", encoding="utf-8") as f:
+            f.write(f"{stamp} {msg}\n")
+    except Exception:
+        pass
+
+
+def load_registry() -> Dict:
+    if REGISTRY_PATH.exists():
+        try:
+            return json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def save_registry(reg: Dict) -> None:
+    reg["updated_utc"] = datetime.now(timezone.utc).isoformat()
+    REGISTRY_PATH.write_text(json.dumps(reg, indent=2), encoding="utf-8")
+
+
+def candidate_paths(name: str) -> List[Path]:
+    p = Path(name)
+    bases = [ROOT, EXPORTS, REPORTS, ROOT / "Data", LAUNCHERS, ROOT / "Utils", ROOT / "Core"]
+    if p.is_absolute():
+        return [p]
+    return [b / p for b in bases]
+
+
+def find_existing(name: str) -> Optional[Path]:
+    for p in candidate_paths(name):
+        if p.exists():
+            return p
+    return None
+
+
+def pid_is_running(pid: Optional[int]) -> bool:
+    if not pid:
+        return False
+    try:
+        pid = int(pid)
+    except Exception:
+        return False
+    try:
+        result = subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True, text=True, timeout=5)
+        return str(pid) in result.stdout
+    except Exception:
+        try:
+            os.kill(pid, 0)
+            return True
+        except Exception:
+            return False
+
+
+def engine_status(engine: Dict, reg: Dict) -> str:
+    info = reg.get(engine["key"], {})
+    pid = info.get("pid")
+    running = pid_is_running(pid)
+    if engine["key"] == "scanner" and SCANNER_LOCK.exists() and not running:
+        return "LOCKED"
+    if running:
+        return "RUNNING"
+    last_rc = info.get("last_returncode")
+    if last_rc not in (None, 0):
+        return "ERROR"
+    if info.get("started_utc") or info.get("last_run_utc"):
+        return "READY"
+    return "STOPPED"
+
+
+def status_class(status: str) -> str:
+    return {
+        "RUNNING": "pill-running",
+        "READY": "pill-ready",
+        "ERROR": "pill-error",
+        "LOCKED": "pill-error",
+        "STOPPED": "pill-stopped",
+    }.get(status, "pill-stopped")
+
+
+def command_exists(cmd: List[str]) -> Optional[List[str]]:
+    if not cmd:
+        return None
+    if len(cmd) == 1 and cmd[0].lower().endswith(".bat"):
+        p = find_existing(cmd[0])
+        return ["cmd", "/c", str(p)] if p else None
+    if len(cmd) >= 2 and cmd[0] == sys.executable:
+        p = find_existing(cmd[1])
+        if p:
+            return [sys.executable, str(p), *cmd[2:]]
+        return None
+    return cmd
+
+
+def engine_log_path(key: str) -> Path:
+    safe = "".join(ch if ch.isalnum() or ch in ("_", "-") else "_" for ch in key)
+    return LOGS / f"engine_{safe}_v16_1_1.log"
+
+
+def run_engine(engine: Dict) -> Dict:
+    """Start an engine without blocking Streamlit.
+
+    Long-running scanner engines are started as background processes.
+    One-shot jobs such as health checks and rebuilds are also started in the
+    background and write their output to Logs/engine_<key>_v16_1_1.log.
+    This stops the dashboard freezing while Windows, Streamlit and batch files
+    hold a committee meeting about whether they feel like responding.
+    """
+    chosen = None
+    for cmd in engine.get("commands", []):
+        chosen = command_exists(cmd)
+        if chosen:
+            break
+    if not chosen:
+        return {
+            "pid": None,
+            "last_returncode": 2,
+            "last_stderr": "No valid command/launcher found",
+            "last_run_utc": datetime.now(timezone.utc).isoformat(),
+        }
+
+    log_path = engine_log_path(engine["key"])
+    try:
+        log_file = log_path.open("a", encoding="utf-8", errors="replace")
+        log_file.write("\n" + "=" * 72 + "\n")
+        log_file.write(f"Started {engine['label']} at {datetime.now(timezone.utc).isoformat()}\n")
+        log_file.write(f"Command: {' '.join(map(str, chosen))}\n")
+        log_file.write("=" * 72 + "\n")
+        log_file.flush()
+        proc = subprocess.Popen(
+            chosen,
+            cwd=str(ROOT),
+            stdout=log_file,
+            stderr=subprocess.STDOUT,
+            creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
+        )
+        return {
+            "pid": proc.pid,
+            "started_utc": datetime.now(timezone.utc).isoformat(),
+            "last_returncode": None,
+            "last_command": " ".join(map(str, chosen)),
+            "log_path": str(log_path),
+            "note": "Started in background. Dashboard remains responsive.",
+        }
+    except Exception as e:
+        return {
+            "pid": None,
+            "last_returncode": 1,
+            "last_stderr": repr(e),
+            "last_run_utc": datetime.now(timezone.utc).isoformat(),
+            "last_command": " ".join(map(str, chosen)),
+            "log_path": str(log_path),
+        }
+
+def stop_engine(engine: Dict, reg: Dict) -> Dict:
+    info = reg.get(engine["key"], {})
+    pid = info.get("pid")
+    if not pid:
+        return {"pid": None, "stopped_utc": datetime.now(timezone.utc).isoformat(), "note": "No PID recorded."}
+    try:
+        subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, text=True, timeout=10)
+        if engine["key"] == "scanner" and SCANNER_LOCK.exists():
+            try:
+                SCANNER_LOCK.unlink()
+            except Exception:
+                pass
+        return {"pid": None, "last_returncode": 0, "stopped_utc": datetime.now(timezone.utc).isoformat(), "note": f"Stopped PID {pid}"}
+    except Exception as e:
+        return {"note": f"Stop failed: {e}", "pid": pid, "last_returncode": 1}
+
+def read_csv_any(names: List[str]) -> pd.DataFrame:
+    for name in names:
+        for p in candidate_paths(name):
+            if p.exists():
+                try:
+                    return pd.read_csv(p)
+                except Exception:
+                    pass
+    return pd.DataFrame()
+
+
+def read_json_any(names: List[str]) -> Dict:
+    for name in names:
+        for p in candidate_paths(name):
+            if p.exists():
+                try:
+                    return json.loads(p.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
+    return {}
+
+
+def money(v) -> str:
+    try:
+        return f"£{float(v):,.2f}"
+    except Exception:
+        return "£0.00"
+
+
+def pct(v) -> str:
+    try:
+        return f"{float(v):.1f}%"
+    except Exception:
+        return "0.0%"
+
+
+def days_hours_minutes(seconds: float) -> str:
+    if pd.isna(seconds):
+        return "Unknown"
+    try:
+        seconds = int(seconds)
+    except Exception:
+        return "Unknown"
+    sign = "" if seconds >= 0 else "-"
+    seconds = abs(seconds)
+    h, rem = divmod(seconds, 3600)
+    m, _ = divmod(rem, 60)
+    if h:
+        return f"{sign}{h}h {m}m"
+    return f"{sign}{m}m"
+
+
+def add_time_left(df: pd.DataFrame) -> pd.DataFrame:
+    if df.empty:
+        return df
+    out = df.copy()
+    start_col = None
+    for c in ["market_start_time", "race_start_time", "start_time", "event_start_time", "market_time", "scheduled_start"]:
+        if c in out.columns:
+            start_col = c
+            break
+    if start_col:
+        starts = pd.to_datetime(out[start_col], errors="coerce", utc=True)
+        now = pd.Timestamp.now(tz="UTC")
+        out["time_left"] = (starts - now).dt.total_seconds().map(days_hours_minutes)
+    elif "opened_time_utc" in out.columns:
+        out["time_left"] = "Start time not stored"
+    else:
+        out["time_left"] = "Unknown"
+    return out
+
+
+def load_paper_detail() -> pd.DataFrame:
+    detail = read_csv_any(["paper_trade_visibility_detail_v14_9.csv"])
+    if detail.empty:
+        # Fallback direct simulation outputs
+        frames = []
+        for f in ["adaptive_live_paper_trades_v14_6.csv", "adaptive_execution_detail_v14_8.csv", "adaptive_paper_strategy_backtest_detail_v14_5.csv"]:
+            d = read_csv_any([f])
+            if not d.empty:
+                d["source"] = f
+                frames.append(d)
+        if frames:
+            detail = pd.concat(frames, ignore_index=True)
+    for c in ["profit", "stake", "entry_price", "exit_price", "confidence_score", "best_back", "best_lay"]:
+        if c in detail.columns:
+            detail[c] = pd.to_numeric(detail[c], errors="coerce")
+    return add_time_left(detail)
+
+
+def render_sidebar() -> None:
+    reg = load_registry()
+    st.sidebar.markdown("### 🐎 BETFAIR")
+    st.sidebar.caption("Research Platform  •  Command Centre v16.1.1")
+    st.sidebar.markdown("---")
+    st.sidebar.markdown("#### Engine Controls")
+
+    for engine in ENGINE_DEFINITIONS:
+        status = engine_status(engine, reg)
+        cls = status_class(status)
+        st.sidebar.markdown(
+            f"""
+            <div class='engine-row'>
+                <span class='status-pill {cls}'>{status}</span>
+                <div class='engine-title'>{engine['label']}</div>
+                <div class='engine-desc'>{engine['description']}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        c1, c2 = st.sidebar.columns(2)
+        start_label = "Start" if engine["kind"] == "process" else "Run"
+        if c1.button(start_label, key=f"start_{engine['key']}", width="stretch"):
+            if status == "RUNNING" and engine["kind"] == "process":
+                st.sidebar.info("Already running.")
+            else:
+                result = run_engine(engine)
+                reg[engine["key"]] = {**reg.get(engine["key"], {}), **result, "label": engine["label"]}
+                save_registry(reg)
+                log(f"START/RUN {engine['key']} {result}")
+                st.rerun()
+        if c2.button("Stop", key=f"stop_{engine['key']}", width="stretch", disabled=(status != "RUNNING" and not engine.get("safe_stop", False))):
+            result = stop_engine(engine, reg)
+            reg[engine["key"]] = {**reg.get(engine["key"], {}), **result, "label": engine["label"]}
+            save_registry(reg)
+            log(f"STOP {engine['key']} {result}")
+            st.rerun()
+
+    st.sidebar.markdown("---")
+    c1, c2 = st.sidebar.columns(2)
+    if c1.button("Refresh", width="stretch"):
+        st.rerun()
+    if c2.button("Clear lock", width="stretch"):
+        if SCANNER_LOCK.exists():
+            SCANNER_LOCK.unlink()
+            log("CLEARED scanner lock")
+            st.sidebar.success("Scanner lock cleared.")
+        else:
+            st.sidebar.info("No scanner lock found.")
+
+
+def engine_counts() -> Tuple[int, int, int, int]:
+    reg = load_registry()
+    statuses = [engine_status(e, reg) for e in ENGINE_DEFINITIONS]
+    return statuses.count("RUNNING"), statuses.count("READY"), statuses.count("ERROR") + statuses.count("LOCKED"), statuses.count("STOPPED")
+
+
+def metric_card(label: str, value: str, sub: str = "", cls: str = "") -> None:
+    st.markdown(
+        f"""
+        <div class='metric-card'>
+            <div class='metric-label'>{label}</div>
+            <div class='metric-value {cls}'>{value}</div>
+            <div class='metric-sub'>{sub}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_exec_summary() -> None:
+    conf = read_csv_any(["behavioural_confidence_summary_v14_4.csv"])
+    paper_sum = read_csv_any(["paper_trade_visibility_summary_v14_9.csv"])
+    compliance = read_json_any(["api_compliance_status_v14_7.json"])
+    running, ready, warnings, stopped = engine_counts()
+
+    st.markdown("# 🐎 Betfair Executive Research Command Centre")
+    st.caption("Research-only. No live betting. No Betfair order placement. No AUS paper trading unless explicitly enabled later.")
+
+    c1, c2, c3, c4, c5 = st.columns(5)
+    with c1:
+        metric_card("Active Engines", str(running), f"{ready} ready / {stopped} stopped", "green" if running else "red")
+    with c2:
+        metric_card("Compliance", str(compliance.get("compliance_status", "UNKNOWN")), "API safety state", "green" if compliance.get("compliance_status") == "OK" else "amber")
+    with c3:
+        if not paper_sum.empty and "profit" in paper_sum.columns:
+            metric_card("Visible P/L", money(pd.to_numeric(paper_sum["profit"], errors="coerce").sum()), "paper + replay visibility", "green")
+        else:
+            metric_card("Visible P/L", "No data", "run Market Summary", "amber")
+    with c4:
+        if not paper_sum.empty and "trades" in paper_sum.columns:
+            metric_card("Visible Trades", str(int(pd.to_numeric(paper_sum["trades"], errors="coerce").fillna(0).sum())), "open/closed/replay rows", "blue")
+        else:
+            metric_card("Visible Trades", "No data", "run Market Summary", "amber")
+    with c5:
+        if not conf.empty and "avg_confidence" in conf.columns:
+            best = conf.sort_values("avg_confidence", ascending=False).iloc[0]
+            metric_card("Best Archetype", str(best.get("behavioural_archetype", "Unknown")), f"confidence {best.get('avg_confidence', '')}", "green")
+        else:
+            metric_card("Best Archetype", "No data", "run Market Summary", "amber")
+
+    if not conf.empty and "behavioural_archetype" in conf.columns and "avg_confidence" in conf.columns:
+        best = conf.sort_values("avg_confidence", ascending=False).iloc[0]
+        worst = conf.sort_values("avg_confidence", ascending=True).iloc[0]
+        st.markdown(
+            f"""
+            <div class='summary-box'>
+                <div class='summary-main'>Current intelligence: focus research on {best.get('behavioural_archetype', 'unknown')}</div>
+                <div class='summary-detail'>Highest confidence environment is <b>{best.get('behavioural_archetype', 'unknown')}</b>. Weakest observed environment is <b>{worst.get('behavioural_archetype', 'unknown')}</b>. This is research guidance, not permission to bet real money, because apparently humans need that carved into stone.</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown("<div class='soft-box'>Confidence data not found yet. Run <b>Market Summary</b> from the sidebar.</div>", unsafe_allow_html=True)
+
+    st.markdown("## Strategy performance summary")
+    if paper_sum.empty:
+        st.warning("No unified paper-trade summary found yet. Run Market Summary.")
+    else:
+        cols = [c for c in ["source", "mode", "strategy", "trades", "wins", "losses", "profit", "roi_percent", "hit_rate_percent", "avg_confidence"] if c in paper_sum.columns]
+        view = paper_sum[cols].copy()
+        if "profit" in view.columns:
+            view["profit"] = pd.to_numeric(view["profit"], errors="coerce")
+            view = view.sort_values("profit", ascending=False)
+        st.dataframe(view, width="stretch", hide_index=True)
+
+
+def render_paper_trading() -> None:
+    st.markdown("# 📈 Paper Trading Monitor")
+    detail = load_paper_detail()
+    if detail.empty:
+        st.warning("No paper-trade detail found. Run Market Summary first.")
+        return
+
+    result_series = detail.get("result", pd.Series([""] * len(detail))).astype(str).str.upper()
+    closed_time = detail.get("closed_time_utc", pd.Series([""] * len(detail))).fillna("").astype(str)
+    mode = detail.get("mode", pd.Series([""] * len(detail))).astype(str)
+    is_live = mode.str.contains("LIVE", case=False, na=False)
+    open_mask = result_series.eq("OPEN") | (is_live & closed_time.eq(""))
+
+    open_trades = detail[open_mask].copy()
+    closed = detail[~open_mask].copy()
+
+    c1, c2, c3, c4 = st.columns(4)
+    with c1: metric_card("Open paper trades", str(len(open_trades)), "current scanner/session trades", "green" if len(open_trades) else "red")
+    with c2: metric_card("Closed/replay trades", str(len(closed)), "historical and simulated", "blue")
+    with c3: metric_card("Closed P/L", money(closed.get("profit", pd.Series(dtype=float)).sum() if "profit" in closed.columns else 0), "visible closed/replay P&L", "green")
+    with c4: metric_card("Average confidence", pct(pd.to_numeric(detail.get("confidence_score", pd.Series(dtype=float)), errors="coerce").mean()), "where available", "purple")
+
+    st.markdown("## Open paper trades")
+    if open_trades.empty:
+        st.info("No open paper trades visible. This may be correct if the live scanner has not opened current-session paper trades.")
+    else:
+        display_cols = [c for c in ["time_left", "opened_time_utc", "event_name", "market_name", "runner_name", "strategy", "entry_price", "exit_price", "stake", "profit", "confidence_score", "behavioural_archetype", "market_regime", "result"] if c in open_trades.columns]
+        st.dataframe(open_trades[display_cols].tail(100), width="stretch", hide_index=True)
+
+    st.markdown("## Recently closed / replay-simulated paper trades")
+    if closed.empty:
+        st.info("No closed/replay trades visible yet.")
+    else:
+        display_cols = [c for c in ["opened_time_utc", "closed_time_utc", "source", "mode", "event_name", "market_name", "runner_name", "strategy", "entry_price", "exit_price", "stake", "profit", "result", "confidence_score", "behavioural_archetype", "market_regime"] if c in closed.columns]
+        if "opened_time_utc" in closed.columns:
+            closed = closed.sort_values("opened_time_utc", ascending=False, na_position="last")
+        st.dataframe(closed[display_cols].head(300), width="stretch", hide_index=True)
+
+
+def render_market_intelligence() -> None:
+    st.markdown("# 🧠 Market Intelligence")
+    conf = read_csv_any(["behavioural_confidence_summary_v14_4.csv"])
+    tw = read_csv_any(["behavioural_confidence_time_window_v14_4.csv"])
+    reg = read_csv_any(["behavioural_confidence_regime_v14_4.csv"])
+    if conf.empty:
+        st.info("No behavioural confidence summary found. Run Market Summary.")
+        return
+    cols = [c for c in ["behavioural_archetype", "rows", "avg_confidence", "median_confidence", "high_confidence_rate", "priority_rate", "avg_reversal_risk", "avg_persistence"] if c in conf.columns]
+    st.subheader("Archetype confidence conclusions")
+    st.dataframe(conf[cols].sort_values("avg_confidence", ascending=False) if "avg_confidence" in cols else conf[cols], width="stretch", hide_index=True)
+    c1, c2 = st.columns(2)
+    with c1:
+        st.subheader("Time-window intelligence")
+        st.dataframe(tw.head(200), width="stretch", hide_index=True) if not tw.empty else st.info("No time-window data found.")
+    with c2:
+        st.subheader("Market-regime intelligence")
+        st.dataframe(reg.head(200), width="stretch", hide_index=True) if not reg.empty else st.info("No regime data found.")
+
+
+def render_regional() -> None:
+    st.markdown("# 🌍 Regional Analysis")
+    candidates = read_csv_any(["regional_research_candidates.csv"])
+    rejects = read_csv_any(["regional_rejection_summary.csv"])
+    quality = read_csv_any(["regional_market_quality_summary.csv"])
+    c1, c2, c3 = st.columns(3)
+    with c1: metric_card("Regional candidates", str(len(candidates)), "near-miss/research rows", "blue")
+    with c2: metric_card("Rejection rows", str(len(rejects)), "summary rows", "amber" if len(rejects) else "red")
+    with c3: metric_card("Quality rows", str(len(quality)), "market quality rows", "green" if len(quality) else "red")
+    if not rejects.empty:
+        st.subheader("Regional rejection summary")
+        st.dataframe(rejects, width="stretch", hide_index=True)
+    if not quality.empty:
+        st.subheader("Regional market quality summary")
+        st.dataframe(quality, width="stretch", hide_index=True)
+    if not candidates.empty:
+        st.subheader("Recent regional research candidates")
+        st.dataframe(candidates.head(300), width="stretch", hide_index=True)
+
+
+def render_health() -> None:
+    st.markdown("# 🛡 Compliance & Health")
+    reg = load_registry()
+    rows = []
+    for e in ENGINE_DEFINITIONS:
+        info = reg.get(e["key"], {})
+        rows.append({
+            "engine": e["label"],
+            "status": engine_status(e, reg),
+            "pid": info.get("pid"),
+            "last_returncode": info.get("last_returncode"),
+            "last_run_utc": info.get("last_run_utc") or info.get("started_utc"),
+            "last_command": info.get("last_command", ""),
+        })
+    st.subheader("Engine registry")
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+
+    files = {
+        "Database": ROOT / "betfair_trading_lab.db",
+        "Scanner": ROOT / "betfair_edge_bot.py",
+        "Paper visibility detail": EXPORTS / "paper_trade_visibility_detail_v14_9.csv",
+        "Paper visibility summary": EXPORTS / "paper_trade_visibility_summary_v14_9.csv",
+        "Compliance status": EXPORTS / "api_compliance_status_v14_7.json",
+        "Engine registry": REGISTRY_PATH,
+        "Scanner lock": SCANNER_LOCK,
+    }
+    now = time.time()
+    frows = []
+    for name, path in files.items():
+        frows.append({
+            "item": name,
+            "exists": path.exists(),
+            "path": str(path),
+            "age_minutes": round((now - path.stat().st_mtime) / 60, 1) if path.exists() else None,
+            "size_kb": round(path.stat().st_size / 1024, 1) if path.exists() and path.is_file() else None,
+        })
+    st.subheader("File/data health")
+    st.dataframe(pd.DataFrame(frows), width="stretch", hide_index=True)
+
+
+    st.subheader("Engine output logs")
+    selected = st.selectbox("Choose an engine log to view", [e["key"] for e in ENGINE_DEFINITIONS], format_func=lambda k: next((e["label"] for e in ENGINE_DEFINITIONS if e["key"] == k), k))
+    lp = engine_log_path(selected)
+    if lp.exists():
+        st.code("\n".join(lp.read_text(encoding="utf-8", errors="replace").splitlines()[-120:]))
+    else:
+        st.info("No output log for this engine yet. Run it once from the sidebar.")
+
+    st.subheader("Recent command-centre activity")
+    if ACTIVITY_LOG.exists():
+        st.code("\n".join(ACTIVITY_LOG.read_text(encoding="utf-8", errors="replace").splitlines()[-90:]))
+    else:
+        st.info("No command-centre activity yet.")
+
+
+def main() -> None:
+    inject_css()
+    render_sidebar()
+    tabs = st.tabs(["Executive Summary", "Paper Trading", "Market Intelligence", "Regional Analysis", "Compliance & Health"])
+    with tabs[0]:
+        render_exec_summary()
+    with tabs[1]:
+        render_paper_trading()
+    with tabs[2]:
+        render_market_intelligence()
+    with tabs[3]:
+        render_regional()
+    with tabs[4]:
+        render_health()
+
+
+if __name__ == "__main__":
+    main()

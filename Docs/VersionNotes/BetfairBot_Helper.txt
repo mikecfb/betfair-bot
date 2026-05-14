@@ -1,0 +1,14 @@
+Betfair Bot Helper
+
+Backend:
+cd C:\Users\mikec\betfair-bot
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+python betfair_edge_bot.py
+
+
+Dashboard:
+
+cd C:\Users\mikec\betfair-bot
+.\.venv\Scripts\activate
+.\start_platform.bat

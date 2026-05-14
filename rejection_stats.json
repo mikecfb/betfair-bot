@@ -1,0 +1,8 @@
+{
+  "not_shortening": 104,
+  "odds_outside_band": 98,
+  "missing_back_or_lay": 37,
+  "spread_too_wide": 82,
+  "too_early_for_trade": 84,
+  "low_market_liquidity": 40
+}

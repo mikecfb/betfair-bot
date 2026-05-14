@@ -1,0 +1,13 @@
+{
+  "generated_utc": "2026-05-14T12:42:00.911244+00:00",
+  "research_candidates_rows": 20000,
+  "rejection_summary_rows": 22,
+  "market_quality_rows": 8,
+  "aus_paper_trading_enabled": false,
+  "mode": "regional_collection_only",
+  "outputs": [
+    "regional_research_candidates.csv",
+    "regional_rejection_summary.csv",
+    "regional_market_quality_summary.csv"
+  ]
+}

@@ -1,0 +1,5 @@
+@echo off
+cd /d "%~dp0"
+if exist .venv\Scripts\activate call .venv\Scripts\activate
+streamlit run Dashboards\paper_sessions_dashboard.py --server.port 8507 --server.headless true
+pause

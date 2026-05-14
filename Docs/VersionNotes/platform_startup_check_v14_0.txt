@@ -1,0 +1,14 @@
+BETFAIR RESEARCH PLATFORM STARTUP CHECK v14.0
+Generated UTC: 2026-05-13T16:16:05.460994+00:00
+Root: C:\Users\mikec\betfair-bot
+
+[OK] Scanner file: betfair_edge_bot.py
+[OK] Database: betfair_trading_lab.db (514.9 MB)
+
+DASHBOARD FILES AND PORTS
+-------------------------
+[OK] legacy_live_dashboard: dashboard.py | port 8501: FREE
+[OK] paper_sessions_dashboard: Dashboards/paper_sessions_dashboard.py | port 8507: FREE
+[OK] regional_command_centre: Dashboards/research_command_centre_v13_9.py | port 8519: FREE
+
+RESULT: PASS

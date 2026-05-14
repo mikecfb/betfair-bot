@@ -1,0 +1,43 @@
+Betfair Bot v16.5 Validation Report
+===================================
+
+Build target: v16.5 clean rebuild package
+Mode: research-only / paper-only
+Live betting: disabled
+Order placement: disabled
+
+Local validation performed in build container:
+
+1. Python syntax validation
+   PASS - betfair_edge_bot.py
+   PASS - Dashboards/executive_command_centre_v16_5.py
+   PASS - Engines/behavioural_watchlist_v16_5.py
+   PASS - Engines/hotlist_scanner_intelligence_v16_3.py
+   PASS - Engines/trade_settlement_supervisor_v16_4.py
+   PASS - Engines/api_compliance_guard_v14_7.py
+   PASS - Engines/scanner_supervisor_v16_2.py
+   PASS - Engines/scanner_telemetry_v16_2_1.py
+
+2. New watchlist smoke test
+   PASS - behavioural_watchlist_v16_5.run_watchlist() handles missing DB safely.
+   Expected status in build environment: NO_DB
+
+3. Dashboard syntax test
+   PASS - executive_command_centre_v16_5.py compiles successfully.
+
+4. Safety review
+   PASS - v16.5 package does not add live Betfair order placement.
+   PASS - API compliance guard retained.
+   PASS - settlement supervisor remains paper-trade reconciliation only.
+   PASS - Race Radar reads local database/export data only.
+
+5. Known limitation
+   Streamlit runtime cannot be fully exercised here because your live Windows Betfair database, venv, credentials and scanner process are local to your machine. The package has therefore been syntax-tested and smoke-tested, but final dashboard/runtime validation must happen after install on C:\Users\mikec\betfair-bot.
+
+Recommended post-install checks:
+- Run Verify_v16_5.py from project root.
+- Launch dashboard using Launch_v16_5_Command_Centre.bat.
+- Confirm Race Radar tab appears.
+- Let scanner run for at least 2 scans.
+- Confirm Exports\race_radar_v16_5.csv and Exports\behavioural_watchlist_v16_5.csv are created.
+- Run settlement sweep and confirm Exports\trade_settlement_status_v16_4.json updates.

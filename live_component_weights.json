@@ -1,0 +1,76 @@
+{
+  "generated_from": "dynamic_weight_engine_v11",
+  "generated_at_utc": "2026-05-12T05:43:08.803459+00:00",
+  "mode": "paper_scoring_only",
+  "safety": {
+    "min_weight": 0.75,
+    "max_weight": 1.25,
+    "note": "Weights affect scoring only. They do not hard-reject candidates and must not be used for live betting without separate validation."
+  },
+  "component_weights": {
+    "adaptive_time_score": 1.0,
+    "adaptive_odds_score": 1.1,
+    "spread_score": 1.0,
+    "liquidity_score": 1.0,
+    "depth_score": 1.0,
+    "momentum_score": 1.0,
+    "acceleration_score": 1.0,
+    "profit_score": 0.9
+  },
+  "temporal_preference": {
+    "best_window": "60_to_45",
+    "best_odds_band": "1.8_to_3",
+    "closed": 41,
+    "strike_rate": 61.0,
+    "pnl_total": -0.62,
+    "avg_pnl": -0.015,
+    "source": "temporal_edge_summary.csv"
+  },
+  "evidence": [
+    {
+      "source": "quality_component_validation_summary.csv",
+      "component": "adaptive_odds_score",
+      "weight": 1.1,
+      "recommendation": "increase_strong",
+      "target_rate_difference": 15.2,
+      "high_count": 1900,
+      "low_count": 2745
+    },
+    {
+      "source": "quality_component_validation_summary.csv",
+      "component": "depth_score",
+      "weight": 1.0,
+      "recommendation": "keep",
+      "target_rate_difference": 2.7,
+      "high_count": 2311,
+      "low_count": 2334
+    },
+    {
+      "source": "quality_component_validation_summary.csv",
+      "component": "acceleration_score",
+      "weight": 1.0,
+      "recommendation": "keep",
+      "target_rate_difference": 2.5,
+      "high_count": 1886,
+      "low_count": 2759
+    },
+    {
+      "source": "quality_component_validation_summary.csv",
+      "component": "momentum_score",
+      "weight": 1.0,
+      "recommendation": "keep",
+      "target_rate_difference": -2.1,
+      "high_count": 1505,
+      "low_count": 3140
+    },
+    {
+      "source": "quality_component_validation_summary.csv",
+      "component": "profit_score",
+      "weight": 0.9,
+      "recommendation": "decrease_strong",
+      "target_rate_difference": -20.7,
+      "high_count": 2262,
+      "low_count": 2383
+    }
+  ]
+}

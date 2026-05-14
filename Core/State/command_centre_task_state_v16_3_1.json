@@ -1,0 +1,63 @@
+{
+  "tasks": {
+    "market_summary": {
+      "label": "Market Summary",
+      "status": "RUNNING",
+      "pid": 25596,
+      "started_utc": "2026-05-14T14:48:41.433553+00:00",
+      "finished_utc": null,
+      "log": "C:\\Users\\mikec\\betfair-bot\\Logs\\command_centre_market_summary.log",
+      "command": [
+        "C:\\Users\\mikec\\betfair-bot\\.venv\\Scripts\\python.exe",
+        "Engines/paper_trade_visibility_bridge_v14_9.py"
+      ],
+      "last_error": "",
+      "last_update_utc": "2026-05-14T14:48:41.434046+00:00"
+    },
+    "regional_analysis": {
+      "label": "Regional Analysis",
+      "status": "RUNNING",
+      "pid": 252,
+      "started_utc": "2026-05-14T09:38:34.120981+00:00",
+      "finished_utc": null,
+      "log": "C:\\Users\\mikec\\betfair-bot\\Logs\\command_centre_regional_analysis.log",
+      "command": [
+        "cmd",
+        "/c",
+        "run_v14_2_regional_collection_mode.bat"
+      ],
+      "last_error": "",
+      "last_update_utc": "2026-05-14T09:38:34.121520+00:00"
+    },
+    "settlement_sweep": {
+      "label": "Settlement Sweep",
+      "status": "RUNNING",
+      "pid": 23028,
+      "started_utc": "2026-05-14T13:01:41.181443+00:00",
+      "finished_utc": null,
+      "log": "C:\\Users\\mikec\\betfair-bot\\Logs\\command_centre_settlement_sweep.log",
+      "command": [
+        "C:\\Users\\mikec\\betfair-bot\\.venv\\Scripts\\python.exe",
+        "Engines/trade_settlement_supervisor_v16_4.py"
+      ],
+      "last_error": "",
+      "last_update_utc": "2026-05-14T13:01:41.182016+00:00"
+    },
+    "trade_replay": {
+      "label": "Trade Replay",
+      "status": "RUNNING",
+      "pid": 15156,
+      "started_utc": "2026-05-14T13:02:39.482311+00:00",
+      "finished_utc": null,
+      "log": "C:\\Users\\mikec\\betfair-bot\\Logs\\command_centre_trade_replay.log",
+      "command": [
+        "cmd",
+        "/c",
+        "Run_v14_3_Behavioural_Replay.bat"
+      ],
+      "last_error": "",
+      "last_update_utc": "2026-05-14T13:02:39.482830+00:00"
+    }
+  },
+  "updated_utc": "2026-05-14T14:48:41.434056+00:00"
+}

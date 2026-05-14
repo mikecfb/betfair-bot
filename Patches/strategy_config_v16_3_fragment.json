@@ -1,0 +1,17 @@
+{
+  "adaptive_scan_scheduler_v16_3": {
+    "enabled": true,
+    "base_interval_seconds": 60,
+    "normal_interval_seconds": 60,
+    "sweet_zone_interval_seconds": 20,
+    "hotlist_interval_seconds": 15,
+    "minimum_interval_seconds": 12,
+    "sweet_zone_min_minutes": 5,
+    "sweet_zone_max_minutes": 30,
+    "max_hotlist_markets": 8,
+    "max_hotlist_runners": 24,
+    "promotion_threshold": 45,
+    "candidate_threshold": 70,
+    "schedule_refresh_hours": 12
+  }
+}

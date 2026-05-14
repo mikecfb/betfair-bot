@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "autostart": true,
+  "restart_on_crash": true,
+  "last_check_utc": "2026-05-14T14:16:28.757203+00:00",
+  "last_start_utc": null,
+  "last_stop_utc": "2026-05-14T14:16:28.757192+00:00",
+  "last_error": "",
+  "pid": null,
+  "status": "STOPPED",
+  "scanner_path": "C:\\Users\\mikec\\betfair-bot\\betfair_edge_bot.py",
+  "lock_path": "C:\\Users\\mikec\\betfair-bot\\.betfair_scanner_v14_7.lock",
+  "safety": {
+    "live_betting": "OFF",
+    "aus_paper_trading": "OFF_UNLESS_EXPLICITLY_ENABLED_ELSEWHERE",
+    "order_placement": "DISABLED_BY_DESIGN"
+  }
+}

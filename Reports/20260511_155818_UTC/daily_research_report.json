@@ -1,0 +1,379 @@
+{
+  "generated_from": "v13.1_research_confidence_daily_report",
+  "created_utc": "2026-05-11T15:58:18.838742+00:00",
+  "project_root": "C:\\Users\\mikec\\betfair-bot",
+  "db_stats": {
+    "db_exists": true,
+    "db_size_mb": 190.49,
+    "snapshots": 710223,
+    "candidates": 1752,
+    "paper_trades": 93,
+    "closed_trades": 68,
+    "open_trades": 25,
+    "paper_pnl": -5.01
+  },
+  "confidence_counts": {
+    "EMERGING": 14,
+    "TOO_SMALL": 14
+  },
+  "top_promising_findings": [
+    {
+      "area": "stability_rule",
+      "name": "composite_clean_or_elite",
+      "sample_size": 31,
+      "avg_pnl": 0.4635,
+      "strike_rate": 93.5,
+      "loss_rate": 0.0,
+      "pnl_total": 14.37,
+      "lift_metric": 56.9,
+      "confidence": "EMERGING",
+      "interpretation": "Rule from behaviour stability validation. Do not activate until repeated across more days/meetings."
+    },
+    {
+      "area": "early_behaviour",
+      "name": "EARLY_NO_RELIEF_DANGER",
+      "sample_size": 30,
+      "avg_pnl": 0.055,
+      "strike_rate": 40.0,
+      "loss_rate": 30.0,
+      "pnl_total": 1.66,
+      "lift_metric": 10.0,
+      "confidence": "EMERGING",
+      "interpretation": "Post-entry early behaviour bucket. Strong candidate for management research only."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "CLEAN_CONTINUATION",
+      "sample_size": 25,
+      "avg_pnl": 0.5,
+      "strike_rate": 92.0,
+      "loss_rate": 0.0,
+      "pnl_total": 12.51,
+      "lift_metric": 92.0,
+      "confidence": "TOO_SMALL",
+      "interpretation": "Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "ELITE_FAST_CLEAN",
+      "sample_size": 6,
+      "avg_pnl": 0.31,
+      "strike_rate": 100.0,
+      "loss_rate": 0.0,
+      "pnl_total": 1.86,
+      "lift_metric": 100.0,
+      "confidence": "TOO_SMALL",
+      "interpretation": "Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "NOISE_OTHER",
+      "sample_size": 4,
+      "avg_pnl": 0.078,
+      "strike_rate": 100.0,
+      "loss_rate": 0.0,
+      "pnl_total": 0.31,
+      "lift_metric": 100.0,
+      "confidence": "TOO_SMALL",
+      "interpretation": "Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "FALSE_POSITIVE_STOP_FIRST_AFTER_HEAT",
+      "sample_size": 3,
+      "avg_pnl": 0.027,
+      "strike_rate": 33.3,
+      "loss_rate": 0.0,
+      "pnl_total": 0.08,
+      "lift_metric": 33.3,
+      "confidence": "TOO_SMALL",
+      "interpretation": "Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+    }
+  ],
+  "top_danger_findings": [
+    {
+      "area": "composite_behaviour",
+      "name": "HEATED_WINNER",
+      "sample_size": 1,
+      "avg_pnl": -1.15,
+      "strike_rate": 0.0,
+      "loss_rate": 100.0,
+      "pnl_total": -1.15,
+      "lift_metric": -100.0,
+      "confidence": "TOO_SMALL",
+      "interpretation": "Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+    },
+    {
+      "area": "early_behaviour",
+      "name": "EARLY_SPREAD_SHOCK_DANGER",
+      "sample_size": 5,
+      "avg_pnl": -0.55,
+      "strike_rate": 20.0,
+      "loss_rate": 80.0,
+      "pnl_total": -2.75,
+      "lift_metric": -60.0,
+      "confidence": "TOO_SMALL",
+      "interpretation": "Post-entry early behaviour bucket. Strong candidate for management research only."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "FALSE_POSITIVE_STOP_FIRST_NO_RELIEF",
+      "sample_size": 46,
+      "avg_pnl": -0.405,
+      "strike_rate": 0.0,
+      "loss_rate": 71.7,
+      "pnl_total": -18.62,
+      "lift_metric": -71.7,
+      "confidence": "EMERGING",
+      "interpretation": "Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+    },
+    {
+      "area": "stability_rule",
+      "name": "composite_false_positive_no_relief",
+      "sample_size": 49,
+      "avg_pnl": -0.3784,
+      "strike_rate": 2.0,
+      "loss_rate": 67.3,
+      "pnl_total": -18.54,
+      "lift_metric": -34.6,
+      "confidence": "EMERGING",
+      "interpretation": "Rule from behaviour stability validation. Do not activate until repeated across more days/meetings."
+    },
+    {
+      "area": "stability_rule",
+      "name": "early_heavy_no_relief_or_spread_shock",
+      "sample_size": 15,
+      "avg_pnl": -0.3667,
+      "strike_rate": 6.7,
+      "loss_rate": 93.3,
+      "pnl_total": -5.5,
+      "lift_metric": -29.9,
+      "confidence": "TOO_SMALL",
+      "interpretation": "Rule from behaviour stability validation. Do not activate until repeated across more days/meetings."
+    },
+    {
+      "area": "early_behaviour",
+      "name": "EARLY_HEAVY_NO_RELIEF_DANGER",
+      "sample_size": 10,
+      "avg_pnl": -0.275,
+      "strike_rate": 0.0,
+      "loss_rate": 100.0,
+      "pnl_total": -2.75,
+      "lift_metric": -100.0,
+      "confidence": "TOO_SMALL",
+      "interpretation": "Post-entry early behaviour bucket. Strong candidate for management research only."
+    },
+    {
+      "area": "survival_scenario",
+      "name": "scratch_no_relief_pressure_90s",
+      "sample_size": 93,
+      "avg_pnl": -0.154,
+      "strike_rate": 25.8,
+      "loss_rate": 53.8,
+      "pnl_total": -14.318,
+      "lift_metric": -9.308,
+      "confidence": "EMERGING",
+      "interpretation": "Alternative management scenario. Research-only until repeated across days."
+    },
+    {
+      "area": "stability_rule",
+      "name": "entry_odds_3_to_6",
+      "sample_size": 19,
+      "avg_pnl": -0.1242,
+      "strike_rate": 31.6,
+      "loss_rate": 63.2,
+      "pnl_total": -2.36,
+      "lift_metric": -5.0,
+      "confidence": "TOO_SMALL",
+      "interpretation": "Rule from behaviour stability validation. Do not activate until repeated across more days/meetings."
+    }
+  ],
+  "sample_targets": [
+    {
+      "area": "early_behaviour",
+      "name": "EARLY_NO_RELIEF_DANGER",
+      "current_sample": 30,
+      "next_target": 100,
+      "remaining_needed": 70,
+      "confidence": "EMERGING",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "stability_rule",
+      "name": "composite_clean_or_elite",
+      "current_sample": 31,
+      "next_target": 100,
+      "remaining_needed": 69,
+      "confidence": "EMERGING",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "FALSE_POSITIVE_STOP_FIRST_NO_RELIEF",
+      "current_sample": 46,
+      "next_target": 100,
+      "remaining_needed": 54,
+      "confidence": "EMERGING",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "stability_rule",
+      "name": "recent_half",
+      "current_sample": 47,
+      "next_target": 100,
+      "remaining_needed": 53,
+      "confidence": "EMERGING",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "early_behaviour",
+      "name": "EARLY_NEUTRAL_OR_MIXED",
+      "current_sample": 47,
+      "next_target": 100,
+      "remaining_needed": 53,
+      "confidence": "EMERGING",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "stability_rule",
+      "name": "composite_false_positive_no_relief",
+      "current_sample": 49,
+      "next_target": 100,
+      "remaining_needed": 51,
+      "confidence": "EMERGING",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "OPEN_PROMISING",
+      "current_sample": 1,
+      "next_target": 30,
+      "remaining_needed": 29,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "early_behaviour",
+      "name": "NO_EARLY_DATA",
+      "current_sample": 1,
+      "next_target": 30,
+      "remaining_needed": 29,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "HEATED_WINNER",
+      "current_sample": 1,
+      "next_target": 30,
+      "remaining_needed": 29,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "OPEN_UNRESOLVED_NEUTRAL",
+      "current_sample": 2,
+      "next_target": 30,
+      "remaining_needed": 28,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "SPREAD_SHOCK_RISK",
+      "current_sample": 2,
+      "next_target": 30,
+      "remaining_needed": 28,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "FALSE_POSITIVE_STOP_FIRST_AFTER_HEAT",
+      "current_sample": 3,
+      "next_target": 30,
+      "remaining_needed": 27,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "LIQUIDITY_FADE_RISK",
+      "current_sample": 3,
+      "next_target": 30,
+      "remaining_needed": 27,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "NOISE_OTHER",
+      "current_sample": 4,
+      "next_target": 30,
+      "remaining_needed": 26,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "early_behaviour",
+      "name": "EARLY_SPREAD_SHOCK_DANGER",
+      "current_sample": 5,
+      "next_target": 30,
+      "remaining_needed": 25,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "composite_behaviour",
+      "name": "ELITE_FAST_CLEAN",
+      "current_sample": 6,
+      "next_target": 30,
+      "remaining_needed": 24,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "early_behaviour",
+      "name": "EARLY_HEAVY_NO_RELIEF_DANGER",
+      "current_sample": 10,
+      "next_target": 30,
+      "remaining_needed": 20,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "stability_rule",
+      "name": "early_heavy_no_relief_or_spread_shock",
+      "current_sample": 15,
+      "next_target": 30,
+      "remaining_needed": 15,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "stability_rule",
+      "name": "entry_odds_3_to_6",
+      "current_sample": 19,
+      "next_target": 30,
+      "remaining_needed": 11,
+      "confidence": "TOO_SMALL",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    },
+    {
+      "area": "survival_scenario",
+      "name": "spread_shock_escape_90s",
+      "current_sample": 93,
+      "next_target": 100,
+      "remaining_needed": 7,
+      "confidence": "EMERGING",
+      "why_it_matters": "More samples needed before treating this as robust rather than decorative spreadsheet optimism."
+    }
+  ],
+  "recommendations": [
+    "Keep scanner and paper execution unchanged while confidence remains mostly EMERGING or TOO_SMALL.",
+    "Prioritise collecting more trades for composite clean/elite and false-positive/no-relief buckets.",
+    "Review daily reports for consistency across days before promoting any rule into paper-trade management.",
+    "Do not use live money from this report. The market remains indifferent to our enthusiasm."
+  ]
+}

@@ -1,0 +1,29 @@
+area,name,sample_size,avg_pnl,strike_rate,loss_rate,pnl_total,lift_metric,confidence,interpretation
+stability_rule,composite_clean_or_elite,31,0.4635,93.5,0.0,14.37,56.9,EMERGING,Rule from behaviour stability validation. Do not activate until repeated across more days/meetings.
+early_behaviour,EARLY_NO_RELIEF_DANGER,30,0.055,40.0,30.0,1.66,10.0,EMERGING,Post-entry early behaviour bucket. Strong candidate for management research only.
+survival_scenario,spread_shock_escape_90s,93,-0.0168,37.6,31.2,-1.563,3.447,EMERGING,Alternative management scenario. Research-only until repeated across days.
+stability_rule,recent_half,47,-0.023,38.3,42.6,-1.08,1.7,EMERGING,Rule from behaviour stability validation. Do not activate until repeated across more days/meetings.
+survival_scenario,spread_or_depth_escape_90s,93,-0.025,36.6,34.4,-2.323,2.687,EMERGING,Alternative management scenario. Research-only until repeated across days.
+early_behaviour,EARLY_NEUTRAL_OR_MIXED,47,-0.025,44.7,23.4,-1.17,21.3,EMERGING,Post-entry early behaviour bucket. Strong candidate for management research only.
+survival_scenario,survival_guard_v1,93,-0.031,37.6,31.2,-2.883,2.127,EMERGING,Alternative management scenario. Research-only until repeated across days.
+survival_scenario,baseline_actual,93,-0.0539,36.6,36.6,-5.01,0.0,EMERGING,Alternative management scenario. Research-only until repeated across days.
+survival_scenario,profit_protect_clean_90s,93,-0.0539,36.6,36.6,-5.014,-0.004,EMERGING,Alternative management scenario. Research-only until repeated across days.
+survival_scenario,scratch_heavy_no_relief_90s,93,-0.0663,36.6,35.5,-6.17,-1.16,EMERGING,Alternative management scenario. Research-only until repeated across days.
+survival_scenario,survival_guard_v2_conservative,93,-0.0688,36.6,35.5,-6.394,-1.384,EMERGING,Alternative management scenario. Research-only until repeated across days.
+survival_scenario,scratch_no_relief_pressure_90s,93,-0.154,25.8,53.8,-14.318,-9.308,EMERGING,Alternative management scenario. Research-only until repeated across days.
+stability_rule,composite_false_positive_no_relief,49,-0.3784,2.0,67.3,-18.54,-34.6,EMERGING,Rule from behaviour stability validation. Do not activate until repeated across more days/meetings.
+composite_behaviour,FALSE_POSITIVE_STOP_FIRST_NO_RELIEF,46,-0.405,0.0,71.7,-18.62,-71.7,EMERGING,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+composite_behaviour,CLEAN_CONTINUATION,25,0.5,92.0,0.0,12.51,92.0,TOO_SMALL,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+composite_behaviour,ELITE_FAST_CLEAN,6,0.31,100.0,0.0,1.86,100.0,TOO_SMALL,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+composite_behaviour,NOISE_OTHER,4,0.078,100.0,0.0,0.31,100.0,TOO_SMALL,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+composite_behaviour,FALSE_POSITIVE_STOP_FIRST_AFTER_HEAT,3,0.027,33.3,0.0,0.08,33.3,TOO_SMALL,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+composite_behaviour,LIQUIDITY_FADE_RISK,3,0.0,0.0,0.0,0.0,0.0,TOO_SMALL,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+composite_behaviour,OPEN_UNRESOLVED_NEUTRAL,2,0.0,0.0,0.0,0.0,0.0,TOO_SMALL,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+composite_behaviour,SPREAD_SHOCK_RISK,2,0.0,0.0,0.0,0.0,0.0,TOO_SMALL,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+composite_behaviour,OPEN_PROMISING,1,0.0,0.0,0.0,0.0,0.0,TOO_SMALL,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."
+early_behaviour,NO_EARLY_DATA,1,0.0,0.0,0.0,0.0,0.0,TOO_SMALL,Post-entry early behaviour bucket. Strong candidate for management research only.
+stability_rule,entry_odds_3_to_6,19,-0.1242,31.6,63.2,-2.36,-5.0,TOO_SMALL,Rule from behaviour stability validation. Do not activate until repeated across more days/meetings.
+early_behaviour,EARLY_HEAVY_NO_RELIEF_DANGER,10,-0.275,0.0,100.0,-2.75,-100.0,TOO_SMALL,Post-entry early behaviour bucket. Strong candidate for management research only.
+stability_rule,early_heavy_no_relief_or_spread_shock,15,-0.3667,6.7,93.3,-5.5,-29.9,TOO_SMALL,Rule from behaviour stability validation. Do not activate until repeated across more days/meetings.
+early_behaviour,EARLY_SPREAD_SHOCK_DANGER,5,-0.55,20.0,80.0,-2.75,-60.0,TOO_SMALL,Post-entry early behaviour bucket. Strong candidate for management research only.
+composite_behaviour,HEATED_WINNER,1,-1.15,0.0,100.0,-1.15,-100.0,TOO_SMALL,"Composite behaviour bucket. Useful for pattern confidence, not direct live activation."

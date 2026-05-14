@@ -1,0 +1,9 @@
+{
+  "generated_utc": "2026-05-13T16:05:12.214338+00:00",
+  "root": "C:\\Users\\mikec\\betfair-bot",
+  "audit_csv": "C:\\Users\\mikec\\betfair-bot\\Reports\\Structure\\project_structure_audit_v15_0.csv",
+  "safe_tidy_applied": false,
+  "moved_count": 0,
+  "moved": [],
+  "finding": "Structure guard installed. High-risk files are reported, not moved."
+}

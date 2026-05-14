@@ -1,0 +1,359 @@
+{
+  "version": "v12_2_regional_research_orchestrator",
+  "run_id": "20260511_053035_UTC",
+  "created_utc": "2026-05-11T05:30:46.950481+00:00",
+  "project_root": "C:\\Users\\mikec\\betfair-bot\\Engines",
+  "status_counts": {
+    "error": 9,
+    "missing_script": 1,
+    "ok": 1
+  },
+  "steps": [
+    {
+      "name": "Candidate quality scoring",
+      "script": "candidate_quality_engine.py",
+      "status": "error",
+      "returncode": 1,
+      "seconds": 1.23,
+      "outputs": {
+        "quality_candidates.csv": {
+          "exists": false
+        },
+        "quality_score_summary.csv": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "name": "Outcome validation",
+      "script": "outcome_validation_engine.py",
+      "status": "error",
+      "returncode": 1,
+      "seconds": 1.29,
+      "outputs": {
+        "quality_outcome_validation_detail.csv": {
+          "exists": false
+        },
+        "quality_outcome_validation_summary.csv": {
+          "exists": false
+        },
+        "quality_component_validation_summary.csv": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "name": "Trade path analysis",
+      "script": "trade_path_analysis_engine.py",
+      "status": "missing_script",
+      "returncode": null,
+      "seconds": null,
+      "outputs": {
+        "trade_path_detail.csv": {
+          "exists": false
+        },
+        "trade_path_summary.csv": {
+          "exists": false
+        },
+        "trade_path_grade_summary.csv": {
+          "exists": false
+        }
+      },
+      "message": "trade_path_analysis_engine.py not found, skipped."
+    },
+    {
+      "name": "Path calibration",
+      "script": "path_calibration_engine.py",
+      "status": "error",
+      "returncode": 1,
+      "seconds": 1.06,
+      "outputs": {
+        "path_calibration_component_scores.csv": {
+          "exists": false
+        },
+        "path_calibration_rules.csv": {
+          "exists": false
+        },
+        "quality_weight_recommendations.json": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "name": "Trade lifecycle analysis",
+      "script": "trade_lifecycle_engine.py",
+      "status": "error",
+      "returncode": 1,
+      "seconds": 1.11,
+      "outputs": {
+        "trade_lifecycle_detail.csv": {
+          "exists": false
+        },
+        "trade_lifecycle_summary.csv": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "name": "Trade replay intelligence",
+      "script": "trade_replay_engine.py",
+      "status": "error",
+      "returncode": 1,
+      "seconds": 1.1,
+      "outputs": {
+        "trade_replay_detail.csv": {
+          "exists": false
+        },
+        "trade_replay_summary.csv": {
+          "exists": false
+        },
+        "trade_replay_examples.csv": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "name": "Dynamic trade management research",
+      "script": "dynamic_trade_management_engine.py",
+      "status": "error",
+      "returncode": 1,
+      "seconds": 1.15,
+      "outputs": {
+        "dynamic_trade_management_detail.csv": {
+          "exists": false
+        },
+        "dynamic_trade_management_summary.csv": {
+          "exists": false
+        },
+        "dynamic_recovery_analysis.csv": {
+          "exists": false
+        },
+        "dynamic_spread_liquidity_shocks.csv": {
+          "exists": false
+        },
+        "dynamic_trade_management_recommendations.json": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "name": "Adaptive exit research",
+      "script": "adaptive_exit_research_engine.py",
+      "status": "error",
+      "returncode": 1,
+      "seconds": 1.11,
+      "outputs": {
+        "adaptive_exit_research_detail.csv": {
+          "exists": false
+        },
+        "adaptive_exit_research_summary.csv": {
+          "exists": false
+        },
+        "adaptive_exit_rule_diagnostics.csv": {
+          "exists": false
+        },
+        "adaptive_exit_recommendations.json": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "name": "Composite behaviour scoring",
+      "script": "composite_behaviour_engine.py",
+      "status": "error",
+      "returncode": 1,
+      "seconds": 1.07,
+      "outputs": {
+        "composite_behaviour_detail.csv": {
+          "exists": false
+        },
+        "composite_behaviour_summary.csv": {
+          "exists": false
+        },
+        "composite_false_positive_signatures.csv": {
+          "exists": false
+        },
+        "composite_behaviour_recommendations.json": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "name": "Regional market intelligence",
+      "script": "market_region_engine.py",
+      "status": "error",
+      "returncode": 1,
+      "seconds": 1.21,
+      "outputs": {
+        "market_region_map.csv": {
+          "exists": false
+        },
+        "regional_market_summary.csv": {
+          "exists": false
+        },
+        "regional_behaviour_summary.csv": {
+          "exists": false
+        },
+        "regional_false_positive_summary.csv": {
+          "exists": false
+        },
+        "regional_market_recommendations.json": {
+          "exists": false
+        },
+        "market_region_overrides.csv": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "name": "Dynamic weight refresh",
+      "script": "dynamic_weight_engine.py",
+      "status": "ok",
+      "returncode": 0,
+      "seconds": 1.1,
+      "outputs": {
+        "live_component_weights.json": {
+          "exists": true,
+          "size_bytes": 674,
+          "modified_utc": "2026-05-11T05:30:46.786261+00:00"
+        }
+      }
+    }
+  ],
+  "copied_outputs": {
+    "adaptive_exit_recommendations.json": {
+      "exists": false
+    },
+    "adaptive_exit_research_detail.csv": {
+      "exists": false
+    },
+    "adaptive_exit_research_summary.csv": {
+      "exists": false
+    },
+    "adaptive_exit_rule_diagnostics.csv": {
+      "exists": false
+    },
+    "composite_behaviour_detail.csv": {
+      "exists": false
+    },
+    "composite_behaviour_recommendations.json": {
+      "exists": false
+    },
+    "composite_behaviour_summary.csv": {
+      "exists": false
+    },
+    "composite_false_positive_signatures.csv": {
+      "exists": false
+    },
+    "dynamic_recovery_analysis.csv": {
+      "exists": false
+    },
+    "dynamic_spread_liquidity_shocks.csv": {
+      "exists": false
+    },
+    "dynamic_trade_management_detail.csv": {
+      "exists": false
+    },
+    "dynamic_trade_management_recommendations.json": {
+      "exists": false
+    },
+    "dynamic_trade_management_summary.csv": {
+      "exists": false
+    },
+    "live_component_weights.json": {
+      "exists": true,
+      "size_bytes": 674,
+      "modified_utc": "2026-05-11T05:30:46.786261+00:00"
+    },
+    "market_region_map.csv": {
+      "exists": false
+    },
+    "market_region_overrides.csv": {
+      "exists": false
+    },
+    "path_calibration_component_scores.csv": {
+      "exists": false
+    },
+    "path_calibration_rules.csv": {
+      "exists": false
+    },
+    "quality_candidates.csv": {
+      "exists": false
+    },
+    "quality_component_validation_summary.csv": {
+      "exists": false
+    },
+    "quality_outcome_validation_detail.csv": {
+      "exists": false
+    },
+    "quality_outcome_validation_summary.csv": {
+      "exists": false
+    },
+    "quality_score_summary.csv": {
+      "exists": false
+    },
+    "quality_weight_recommendations.json": {
+      "exists": false
+    },
+    "regional_behaviour_summary.csv": {
+      "exists": false
+    },
+    "regional_false_positive_summary.csv": {
+      "exists": false
+    },
+    "regional_market_recommendations.json": {
+      "exists": false
+    },
+    "regional_market_summary.csv": {
+      "exists": false
+    },
+    "trade_lifecycle_detail.csv": {
+      "exists": false
+    },
+    "trade_lifecycle_summary.csv": {
+      "exists": false
+    },
+    "trade_path_detail.csv": {
+      "exists": false
+    },
+    "trade_path_grade_summary.csv": {
+      "exists": false
+    },
+    "trade_path_summary.csv": {
+      "exists": false
+    },
+    "trade_replay_detail.csv": {
+      "exists": false
+    },
+    "trade_replay_examples.csv": {
+      "exists": false
+    },
+    "trade_replay_summary.csv": {
+      "exists": false
+    },
+    "strategy_backtest_results.csv": {
+      "exists": false
+    },
+    "strategy_backtest_detail.csv": {
+      "exists": false
+    },
+    "temporal_edge_summary.csv": {
+      "exists": false
+    },
+    "temporal_edge_detail.csv": {
+      "exists": false
+    },
+    "strategy_recommendation.json": {
+      "exists": false
+    },
+    "rejection_stats.json": {
+      "exists": false
+    },
+    "betfair_opportunities.csv": {
+      "exists": false
+    }
+  },
+  "recommendations": [
+    "Do not enable live-money automation from this research run. Paper validation remains mandatory."
+  ]
+}

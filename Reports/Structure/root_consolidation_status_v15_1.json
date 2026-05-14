@@ -1,0 +1,1063 @@
+{
+  "generated_utc": "2026-05-13T16:30:25.252106+00:00",
+  "root": "C:\\Users\\mikec\\betfair-bot",
+  "dry_run": false,
+  "moved_count": 163,
+  "kept_count": 35,
+  "review_count": 12,
+  "moved": [
+    {
+      "from": ".betfair_scanner_v14_7.lock",
+      "to": "Logs\\Locks\\.betfair_scanner_v14_7.lock",
+      "action": "REVIEW_LOCK",
+      "reason": "lock file moved to Logs/Locks for visibility; scanner will recreate when running"
+    },
+    {
+      "from": "adaptive_exit_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_exit_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_exit_research_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_exit_research_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_exit_research_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_exit_research_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_exit_rule_diagnostics.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_exit_rule_diagnostics.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_live_paper_config_v14_6.json",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_live_paper_config_v14_6.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_live_paper_exit_diagnostics_v14_6.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_live_paper_exit_diagnostics_v14_6.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_live_paper_expectancy_by_archetype_v14_6.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_live_paper_expectancy_by_archetype_v14_6.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_live_paper_expectancy_by_regime_v14_6.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_live_paper_expectancy_by_regime_v14_6.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_live_paper_recommendations_v14_6.json",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_live_paper_recommendations_v14_6.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_live_paper_strategy_summary_v14_6.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_live_paper_strategy_summary_v14_6.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_live_paper_trades_v14_6.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_live_paper_trades_v14_6.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_paper_strategy_backtest_detail_v14_5.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_paper_strategy_backtest_detail_v14_5.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_paper_strategy_backtest_summary_v14_5.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_paper_strategy_backtest_summary_v14_5.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_paper_strategy_policy_v14_5.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_paper_strategy_policy_v14_5.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_paper_strategy_recommendations_v14_5.json",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_paper_strategy_recommendations_v14_5.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_survival_management_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_survival_management_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_survival_management_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_survival_management_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_survival_management_rules.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_survival_management_rules.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "adaptive_survival_management_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\adaptive_survival_management_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "APPLY_v14_2_REGIONAL_COLLECTION_PATCH.bat",
+      "to": "Launchers\\APPLY_v14_2_REGIONAL_COLLECTION_PATCH.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Apply_v14_7_1_Repair.bat",
+      "to": "Launchers\\Apply_v14_7_1_Repair.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Apply_v14_7_Compliance_Patch.bat",
+      "to": "Launchers\\Apply_v14_7_Compliance_Patch.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "apply_v14_7_patch.py",
+      "to": "Utils\\Repairs\\apply_v14_7_patch.py",
+      "action": "MOVE",
+      "reason": "repair/apply script moved to Utils/Repairs"
+    },
+    {
+      "from": "Apply_v14_9_1_Paper_Visibility_Repair.bat",
+      "to": "Launchers\\Apply_v14_9_1_Paper_Visibility_Repair.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "apply_v14_9_1_paper_visibility_repair.py",
+      "to": "Utils\\Repairs\\apply_v14_9_1_paper_visibility_repair.py",
+      "action": "MOVE",
+      "reason": "repair/apply script moved to Utils/Repairs"
+    },
+    {
+      "from": "Apply_v15_0_Structure_Foundation.bat",
+      "to": "Launchers\\Apply_v15_0_Structure_Foundation.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "apply_v15_0_structure_foundation.py",
+      "to": "Utils\\Repairs\\apply_v15_0_structure_foundation.py",
+      "action": "MOVE",
+      "reason": "repair/apply script moved to Utils/Repairs"
+    },
+    {
+      "from": "behaviour_candidate_diagnostics_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\behaviour_candidate_diagnostics_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behaviour_candidate_diagnostics_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\behaviour_candidate_diagnostics_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behaviour_candidate_diagnostics_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\behaviour_candidate_diagnostics_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behaviour_candidate_risk_factors.csv",
+      "to": "Exports\\LegacyRootOutputs\\behaviour_candidate_risk_factors.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behaviour_stability_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\behaviour_stability_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behaviour_stability_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\behaviour_stability_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behaviour_stability_rule_validation.csv",
+      "to": "Exports\\LegacyRootOutputs\\behaviour_stability_rule_validation.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behaviour_stability_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\behaviour_stability_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_archetype_recommendations_v14_3.json",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_archetype_recommendations_v14_3.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_archetype_replay_detail_v14_3.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_archetype_replay_detail_v14_3.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_archetype_replay_summary_v14_3.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_archetype_replay_summary_v14_3.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_archetype_time_window_summary_v14_3.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_archetype_time_window_summary_v14_3.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_confidence_detail_v14_4.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_confidence_detail_v14_4.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_confidence_recommendations_v14_4.json",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_confidence_recommendations_v14_4.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_confidence_regime_v14_4.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_confidence_regime_v14_4.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_confidence_summary_v14_4.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_confidence_summary_v14_4.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_confidence_time_window_v14_4.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_confidence_time_window_v14_4.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_market_regime_summary_v14_3.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_market_regime_summary_v14_3.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_response_by_session_v13_6.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_response_by_session_v13_6.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_response_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_response_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_response_review_v13_6.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_response_review_v13_6.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_response_rules.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_response_rules.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_response_simulation_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_response_simulation_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_response_simulation_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_response_simulation_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_state_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_state_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_state_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_state_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_state_rule_map.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_state_rule_map.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "behavioural_state_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\behavioural_state_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "BETFAIR_API_COMPLIANCE_FINDINGS_v14_7.md",
+      "to": "Docs\\VersionNotes\\BETFAIR_API_COMPLIANCE_FINDINGS_v14_7.md",
+      "action": "MOVE",
+      "reason": "documentation moved to Docs/VersionNotes"
+    },
+    {
+      "from": "betfair_api_compliance_review_v14_6.md",
+      "to": "Docs\\VersionNotes\\betfair_api_compliance_review_v14_6.md",
+      "action": "MOVE",
+      "reason": "documentation moved to Docs/VersionNotes"
+    },
+    {
+      "from": "betfair_opportunities.csv",
+      "to": "Exports\\LegacyRootOutputs\\betfair_opportunities.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "betfair_v15_1_root_consolidation_patch.zip",
+      "to": "Patches\\betfair_v15_1_root_consolidation_patch.zip",
+      "action": "MOVE",
+      "reason": "patch/archive zip moved to Patches"
+    },
+    {
+      "from": "BetfairBot_Helper.txt",
+      "to": "Docs\\VersionNotes\\BetfairBot_Helper.txt",
+      "action": "MOVE",
+      "reason": "documentation moved to Docs/VersionNotes"
+    },
+    {
+      "from": "candidate_risk_gate_paper_trade_simulation.csv",
+      "to": "Exports\\LegacyRootOutputs\\candidate_risk_gate_paper_trade_simulation.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "candidate_risk_gate_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\candidate_risk_gate_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "candidate_risk_gate_rules.csv",
+      "to": "Exports\\LegacyRootOutputs\\candidate_risk_gate_rules.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "candidate_risk_gate_simulation_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\candidate_risk_gate_simulation_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "candidate_risk_gate_simulation_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\candidate_risk_gate_simulation_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "composite_behaviour_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\composite_behaviour_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "composite_behaviour_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\composite_behaviour_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "composite_behaviour_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\composite_behaviour_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "composite_false_positive_signatures.csv",
+      "to": "Exports\\LegacyRootOutputs\\composite_false_positive_signatures.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "daily_research_report.json",
+      "to": "Exports\\LegacyRootOutputs\\daily_research_report.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "daily_research_report.md",
+      "to": "Docs\\VersionNotes\\daily_research_report.md",
+      "action": "MOVE",
+      "reason": "documentation moved to Docs/VersionNotes"
+    },
+    {
+      "from": "dashboard.py",
+      "to": "Utils\\dashboard.py",
+      "action": "MOVE",
+      "reason": "utility script moved to Utils"
+    },
+    {
+      "from": "dynamic_recovery_analysis.csv",
+      "to": "Exports\\LegacyRootOutputs\\dynamic_recovery_analysis.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "dynamic_spread_liquidity_shocks.csv",
+      "to": "Exports\\LegacyRootOutputs\\dynamic_spread_liquidity_shocks.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "dynamic_trade_management_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\dynamic_trade_management_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "dynamic_trade_management_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\dynamic_trade_management_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "dynamic_trade_management_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\dynamic_trade_management_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "early_behaviour_monitor_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\early_behaviour_monitor_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "early_behaviour_monitor_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\early_behaviour_monitor_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "early_behaviour_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\early_behaviour_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "early_behaviour_rule_diagnostics.csv",
+      "to": "Exports\\LegacyRootOutputs\\early_behaviour_rule_diagnostics.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "early_behaviour_window_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\early_behaviour_window_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "launch_v13_6_1_research_status.bat",
+      "to": "Launchers\\launch_v13_6_1_research_status.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "launch_v13_6_behaviour_review.bat",
+      "to": "Launchers\\launch_v13_6_behaviour_review.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "launch_v13_6_integrity_audit.bat",
+      "to": "Launchers\\launch_v13_6_integrity_audit.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v14_3_Behavioural_Archetype_Dashboard.bat",
+      "to": "Launchers\\Launch_v14_3_Behavioural_Archetype_Dashboard.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v14_4_Behavioural_Confidence_Dashboard.bat",
+      "to": "Launchers\\Launch_v14_4_Behavioural_Confidence_Dashboard.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v14_5_Adaptive_Paper_Strategy_Dashboard.bat",
+      "to": "Launchers\\Launch_v14_5_Adaptive_Paper_Strategy_Dashboard.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v14_6_Adaptive_Live_Paper_Trading_Dashboard.bat",
+      "to": "Launchers\\Launch_v14_6_Adaptive_Live_Paper_Trading_Dashboard.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v14_7_API_Compliance_Dashboard.bat",
+      "to": "Launchers\\Launch_v14_7_API_Compliance_Dashboard.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v14_8_1_Executive_Intelligence_Dashboard.bat",
+      "to": "Launchers\\Launch_v14_8_1_Executive_Intelligence_Dashboard.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v14_8_Unified_Research_Dashboard.bat",
+      "to": "Launchers\\Launch_v14_8_Unified_Research_Dashboard.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v14_9_Paper_Trading_Visibility.bat",
+      "to": "Launchers\\Launch_v14_9_Paper_Trading_Visibility.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v14_9_Platform_Control.bat",
+      "to": "Launchers\\Launch_v14_9_Platform_Control.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Launch_v15_0_Structure_Guard_Dashboard.bat",
+      "to": "Launchers\\Launch_v15_0_Structure_Guard_Dashboard.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "paper_session_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\paper_session_summary.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "paper_trade_entry_behaviour_link.csv",
+      "to": "Exports\\LegacyRootOutputs\\paper_trade_entry_behaviour_link.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "platform_startup_check_v14_0.txt",
+      "to": "Docs\\VersionNotes\\platform_startup_check_v14_0.txt",
+      "action": "MOVE",
+      "reason": "documentation moved to Docs/VersionNotes"
+    },
+    {
+      "from": "project_structure_apply_log_v13_8.csv",
+      "to": "Exports\\LegacyRootOutputs\\project_structure_apply_log_v13_8.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "project_structure_audit_v13_8.csv",
+      "to": "Exports\\LegacyRootOutputs\\project_structure_audit_v13_8.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "project_structure_move_plan_v13_8.csv",
+      "to": "Exports\\LegacyRootOutputs\\project_structure_move_plan_v13_8.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "project_structure_policy_v15_0.json",
+      "to": "Exports\\LegacyRootOutputs\\project_structure_policy_v15_0.json",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "quality_candidates.csv",
+      "to": "Exports\\LegacyRootOutputs\\quality_candidates.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "quality_component_validation_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\quality_component_validation_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "quality_outcome_validation_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\quality_outcome_validation_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "quality_outcome_validation_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\quality_outcome_validation_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "quality_score_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\quality_score_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "README_v14_9_1_PAPER_VISIBILITY_REPAIR.md",
+      "to": "Docs\\VersionNotes\\README_v14_9_1_PAPER_VISIBILITY_REPAIR.md",
+      "action": "MOVE",
+      "reason": "documentation moved to Docs/VersionNotes"
+    },
+    {
+      "from": "README_v14_9_PLATFORM_CONTROL_AND_PAPER_VISIBILITY.txt",
+      "to": "Docs\\VersionNotes\\README_v14_9_PLATFORM_CONTROL_AND_PAPER_VISIBILITY.txt",
+      "action": "MOVE",
+      "reason": "documentation moved to Docs/VersionNotes"
+    },
+    {
+      "from": "README_v15_0_PLATFORM_STRUCTURE_FOUNDATION.md",
+      "to": "Docs\\VersionNotes\\README_v15_0_PLATFORM_STRUCTURE_FOUNDATION.md",
+      "action": "MOVE",
+      "reason": "documentation moved to Docs/VersionNotes"
+    },
+    {
+      "from": "README_v15_1_ROOT_CONSOLIDATION.md",
+      "to": "Docs\\VersionNotes\\README_v15_1_ROOT_CONSOLIDATION.md",
+      "action": "MOVE",
+      "reason": "documentation moved to Docs/VersionNotes"
+    },
+    {
+      "from": "Rebuild_v14_9_Paper_Visibility.bat",
+      "to": "Launchers\\Rebuild_v14_9_Paper_Visibility.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "regional_behaviour_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\regional_behaviour_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "regional_behaviour_summary_v13_9.csv",
+      "to": "Exports\\LegacyRootOutputs\\regional_behaviour_summary_v13_9.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "regional_collection_status_v14_2.json",
+      "to": "Exports\\LegacyRootOutputs\\regional_collection_status_v14_2.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "regional_false_positive_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\regional_false_positive_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "regional_market_quality_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\regional_market_quality_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "regional_market_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\regional_market_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "regional_market_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\regional_market_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "regional_rejection_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\regional_rejection_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "regional_research_candidates.csv",
+      "to": "Exports\\LegacyRootOutputs\\regional_research_candidates.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "rejection_stats.json",
+      "to": "Exports\\LegacyRootOutputs\\rejection_stats.json",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "repair_database_schema.py",
+      "to": "Utils\\Repairs\\repair_database_schema.py",
+      "action": "MOVE",
+      "reason": "repair/apply script moved to Utils/Repairs"
+    },
+    {
+      "from": "Repair_v14_7_1.py",
+      "to": "Utils\\Repairs\\Repair_v14_7_1.py",
+      "action": "MOVE",
+      "reason": "repair/apply script moved to Utils/Repairs"
+    },
+    {
+      "from": "research_confidence_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\research_confidence_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "research_sample_targets.csv",
+      "to": "Exports\\LegacyRootOutputs\\research_sample_targets.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "research_status_alerts.csv",
+      "to": "Exports\\LegacyRootOutputs\\research_status_alerts.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "research_status_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\research_status_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "run_v14_2_regional_collection_mode.bat",
+      "to": "Launchers\\run_v14_2_regional_collection_mode.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Run_v14_3_Behavioural_Replay.bat",
+      "to": "Launchers\\Run_v14_3_Behavioural_Replay.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Run_v14_4_Behavioural_Confidence.bat",
+      "to": "Launchers\\Run_v14_4_Behavioural_Confidence.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Run_v14_5_Adaptive_Paper_Strategy_Backtest.bat",
+      "to": "Launchers\\Run_v14_5_Adaptive_Paper_Strategy_Backtest.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Run_v14_6_Adaptive_Live_Paper_Trader.bat",
+      "to": "Launchers\\Run_v14_6_Adaptive_Live_Paper_Trader.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "scanner_health_events.csv",
+      "to": "Exports\\LegacyRootOutputs\\scanner_health_events.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "scanner_health_recommendations.json",
+      "to": "Exports\\LegacyRootOutputs\\scanner_health_recommendations.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "scanner_health_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\scanner_health_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "schema_safe.py",
+      "to": "Utils\\schema_safe.py",
+      "action": "MOVE",
+      "reason": "utility script moved to Utils"
+    },
+    {
+      "from": "session_integrity_summary_v13_6.csv",
+      "to": "Exports\\LegacyRootOutputs\\session_integrity_summary_v13_6.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "session_trade_distribution_v13_6.csv",
+      "to": "Exports\\LegacyRootOutputs\\session_trade_distribution_v13_6.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "start_betfair_research_platform.bat",
+      "to": "Launchers\\start_betfair_research_platform.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "start_platform.bat",
+      "to": "Launchers\\start_platform.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "start_regional_collection_dashboard_v14_2.bat",
+      "to": "Launchers\\start_regional_collection_dashboard_v14_2.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "start_research_command_centre_8506.bat",
+      "to": "Launchers\\start_research_command_centre_8506.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "start_scanner.bat",
+      "to": "Launchers\\start_scanner.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "stop_betfair_research_platform.bat",
+      "to": "Launchers\\stop_betfair_research_platform.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "strategy_backtest_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\strategy_backtest_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "strategy_backtest_results.csv",
+      "to": "Exports\\LegacyRootOutputs\\strategy_backtest_results.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "strategy_recommendation.json",
+      "to": "Exports\\LegacyRootOutputs\\strategy_recommendation.json",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "temporal_edge_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\temporal_edge_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "temporal_edge_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\temporal_edge_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "trade_lifecycle_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\trade_lifecycle_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "trade_lifecycle_examples.csv",
+      "to": "Exports\\LegacyRootOutputs\\trade_lifecycle_examples.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "trade_lifecycle_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\trade_lifecycle_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "trade_replay_detail.csv",
+      "to": "Exports\\LegacyRootOutputs\\trade_replay_detail.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "trade_replay_examples.csv",
+      "to": "Exports\\LegacyRootOutputs\\trade_replay_examples.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "trade_replay_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\trade_replay_summary.csv",
+      "action": "MOVE",
+      "reason": "generated output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "v12_3_path_runner.py",
+      "to": "Staging\\v12_3_path_runner.py",
+      "action": "REVIEW_PY",
+      "reason": "unclassified python file moved to Staging for review"
+    },
+    {
+      "from": "v12_4_legacy_retirement_check.py",
+      "to": "Staging\\v12_4_legacy_retirement_check.py",
+      "action": "REVIEW_PY",
+      "reason": "unclassified python file moved to Staging for review"
+    },
+    {
+      "from": "v12_latest_research_scorecard.csv",
+      "to": "Exports\\LegacyRootOutputs\\v12_latest_research_scorecard.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "v12_latest_research_summary.json",
+      "to": "Exports\\LegacyRootOutputs\\v12_latest_research_summary.json",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "Verify_v15_0.bat",
+      "to": "Launchers\\Verify_v15_0.bat",
+      "action": "MOVE",
+      "reason": "launcher moved to Launchers"
+    },
+    {
+      "from": "Verify_v15_0.py",
+      "to": "Utils\\Verification\\Verify_v15_0.py",
+      "action": "MOVE",
+      "reason": "verification script moved to Utils/Verification"
+    }
+  ],
+  "reviewed": [
+    {
+      "from": ".betfair_scanner_v14_7.lock",
+      "to": "Logs\\Locks\\.betfair_scanner_v14_7.lock",
+      "action": "REVIEW_LOCK",
+      "reason": "lock file moved to Logs/Locks for visibility; scanner will recreate when running"
+    },
+    {
+      "from": "betfair_opportunities.csv",
+      "to": "Exports\\LegacyRootOutputs\\betfair_opportunities.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "paper_session_summary.csv",
+      "to": "Exports\\LegacyRootOutputs\\paper_session_summary.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "project_structure_apply_log_v13_8.csv",
+      "to": "Exports\\LegacyRootOutputs\\project_structure_apply_log_v13_8.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "project_structure_audit_v13_8.csv",
+      "to": "Exports\\LegacyRootOutputs\\project_structure_audit_v13_8.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "project_structure_move_plan_v13_8.csv",
+      "to": "Exports\\LegacyRootOutputs\\project_structure_move_plan_v13_8.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "project_structure_policy_v15_0.json",
+      "to": "Exports\\LegacyRootOutputs\\project_structure_policy_v15_0.json",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "rejection_stats.json",
+      "to": "Exports\\LegacyRootOutputs\\rejection_stats.json",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "v12_3_path_runner.py",
+      "to": "Staging\\v12_3_path_runner.py",
+      "action": "REVIEW_PY",
+      "reason": "unclassified python file moved to Staging for review"
+    },
+    {
+      "from": "v12_4_legacy_retirement_check.py",
+      "to": "Staging\\v12_4_legacy_retirement_check.py",
+      "action": "REVIEW_PY",
+      "reason": "unclassified python file moved to Staging for review"
+    },
+    {
+      "from": "v12_latest_research_scorecard.csv",
+      "to": "Exports\\LegacyRootOutputs\\v12_latest_research_scorecard.csv",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    },
+    {
+      "from": "v12_latest_research_summary.json",
+      "to": "Exports\\LegacyRootOutputs\\v12_latest_research_summary.json",
+      "action": "REVIEW_OUTPUT",
+      "reason": "root output moved to Exports/LegacyRootOutputs"
+    }
+  ],
+  "finding": "v15.1 root consolidation completed. Operational scanner/database/config files were protected."
+}

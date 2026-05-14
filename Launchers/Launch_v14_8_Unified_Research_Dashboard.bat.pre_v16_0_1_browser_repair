@@ -1,0 +1,5 @@
+@echo off
+cd /d C:\Users\mikec\betfair-bot
+call .venv\Scripts\activate
+streamlit run Dashboards\unified_research_dashboard_v14_8.py --server.port 8580 --server.headless true
+pause

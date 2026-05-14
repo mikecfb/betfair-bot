@@ -1,0 +1,31 @@
+{
+  "platform_name": "Betfair Research Platform",
+  "version": "v14.0",
+  "research_safe": true,
+  "ports": {
+    "legacy_live_dashboard": {
+      "port": 8501,
+      "file": "dashboard.py",
+      "description": "Legacy/live scanner and paper-trading dashboard"
+    },
+    "paper_sessions_dashboard": {
+      "port": 8507,
+      "file": "Dashboards/paper_sessions_dashboard.py",
+      "description": "Paper session tracking dashboard"
+    },
+    "regional_command_centre": {
+      "port": 8519,
+      "file": "Dashboards/research_command_centre_v13_9.py",
+      "description": "v13.9 regional intelligence command centre"
+    }
+  },
+  "scanner": {
+    "file": "betfair_edge_bot.py",
+    "description": "Scanner and paper-trading runtime"
+  },
+  "notes": [
+    "No live betting is enabled by this launcher.",
+    "This only starts existing scanner and dashboard processes.",
+    "Ports are fixed to prevent Streamlit dashboard confusion."
+  ]
+}

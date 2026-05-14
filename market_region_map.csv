@@ -1,0 +1,226 @@
+market_id,event_name,market_name,start_time_utc,market_country,market_region,region_inference_method,region_confidence
+1.257760245,Kempton 6th May,6f Hcap,2026-05-06T20:00:00+00:00,GB,UK_IE_CORE,venue:kempton,high
+1.257809090,Huntingdon 7th May,2m5f Mdn Hrd,2026-05-07T12:15:00+00:00,GB,UK_IE_CORE,venue:huntingdon,high
+1.257809179,Redcar 7th May,1m Hcap,2026-05-07T18:50:00+00:00,GB,UK_IE_CORE,venue:redcar,high
+1.257809185,Redcar 7th May,6f Hcap,2026-05-07T19:20:00+00:00,GB,UK_IE_CORE,venue:redcar,high
+1.257809871,Southwell 7th May,7f Hcap,2026-05-07T19:00:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257809877,Southwell 7th May,6f Nov Stks,2026-05-07T19:30:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257809884,Southwell 7th May,2m Hcap,2026-05-07T20:00:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257812101,Wexford 7th May,2m1f INHF,2026-05-07T19:08:00+00:00,IE,UK_IE_CORE,venue:wexford,high
+1.257853513,Chester 8th May,6f Hcap,2026-05-08T14:40:00+00:00,GB,UK_IE_CORE,venue:chester,high
+1.257853522,Chester 8th May,2m3f Hcap,2026-05-08T15:10:00+00:00,GB,UK_IE_CORE,venue:chester,high
+1.257853531,Chester 8th May,1m4f Hcap,2026-05-08T16:20:00+00:00,GB,UK_IE_CORE,venue:chester,high
+1.257854439,Market Rasen 8th May,2m1f Mdn Hrd,2026-05-08T13:10:00+00:00,GB,UK_IE_CORE,venue:market rasen,high
+1.257854668,Market Rasen 8th May,2m1f Nov Hcap Hrd,2026-05-08T13:45:00+00:00,GB,UK_IE_CORE,venue:market rasen,high
+1.257854673,Market Rasen 8th May,2m5f Hcap Chs,2026-05-08T14:15:00+00:00,GB,UK_IE_CORE,venue:market rasen,high
+1.257854679,Market Rasen 8th May,3m Hcap Chs,2026-05-08T14:50:00+00:00,GB,UK_IE_CORE,venue:market rasen,high
+1.257854688,Market Rasen 8th May,2m7f Hcap Hrd,2026-05-08T15:20:00+00:00,GB,UK_IE_CORE,venue:market rasen,high
+1.257854694,Market Rasen 8th May,2m5f Hcap Hrd,2026-05-08T15:52:00+00:00,GB,UK_IE_CORE,venue:market rasen,high
+1.257854705,Chester 8th May,1m2f Hcap,2026-05-08T12:30:00+00:00,GB,UK_IE_CORE,venue:chester,high
+1.257854744,Chester 8th May,1m4f Mdn Stks,2026-05-08T13:05:00+00:00,GB,UK_IE_CORE,venue:chester,high
+1.257854846,Chester 8th May,1m2f Grp 2,2026-05-08T13:35:00+00:00,GB,UK_IE_CORE,venue:chester,high
+1.257854853,Chester 8th May,2m3f Hcap,2026-05-08T14:05:00+00:00,GB,UK_IE_CORE,venue:chester,high
+1.257854862,Chester 8th May,5f Hcap,2026-05-08T15:45:00+00:00,GB,UK_IE_CORE,venue:chester,high
+1.257855087,Ascot 8th May,7f Hcap,2026-05-08T12:50:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257855094,Ascot 8th May,5f Nov Stks,2026-05-08T13:20:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257855102,Ascot 8th May,1m2f Mdn Stks,2026-05-08T13:55:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257855109,Ascot 8th May,6f Hcap,2026-05-08T14:25:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257855331,Ascot 8th May,6f Hcap,2026-05-08T15:00:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257855356,Ascot 8th May,1m Hcap,2026-05-08T15:35:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257855518,Ascot 8th May,2m Hcap,2026-05-08T16:10:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257855524,Ripon 8th May,6f Mdn Stks,2026-05-08T16:45:00+00:00,GB,UK_IE_CORE,venue:ripon,high
+1.257855552,Ripon 8th May,1m Hcap,2026-05-08T17:15:00+00:00,GB,UK_IE_CORE,venue:ripon,high
+1.257855580,Ripon 8th May,5f Hcap,2026-05-08T17:45:00+00:00,GB,UK_IE_CORE,venue:ripon,high
+1.257855618,Ripon 8th May,6f Hcap,2026-05-08T18:15:00+00:00,GB,UK_IE_CORE,venue:ripon,high
+1.257855658,Ripon 8th May,1m2f Hcap,2026-05-08T18:45:00+00:00,GB,UK_IE_CORE,venue:ripon,high
+1.257855688,Ripon 8th May,1m2f Hcap,2026-05-08T19:15:00+00:00,GB,UK_IE_CORE,venue:ripon,high
+1.257855694,Wolverhampton 8th May,1m6f Hcap,2026-05-08T17:00:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257855792,Wolverhampton 8th May,6f Mdn Stks,2026-05-08T17:30:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257855834,Wolverhampton 8th May,1m4f Hcap,2026-05-08T18:00:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257855840,Wolverhampton 8th May,1m1f Mdn Stks,2026-05-08T18:30:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257855869,Wolverhampton 8th May,7f Hcap,2026-05-08T19:00:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257855875,Wolverhampton 8th May,7f Hcap,2026-05-08T19:30:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257856138,Wolverhampton 8th May,6f Hcap,2026-05-08T20:00:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257856149,Ballinrobe 8th May,1m2f Claim Stks,2026-05-08T15:40:00+00:00,IE,UK_IE_CORE,venue:ballinrobe,high
+1.257856163,Ballinrobe 8th May,1m2f Mdn,2026-05-08T16:15:00+00:00,IE,UK_IE_CORE,venue:ballinrobe,high
+1.257856170,Ballinrobe 8th May,1m2f Mdn,2026-05-08T16:50:00+00:00,IE,UK_IE_CORE,venue:ballinrobe,high
+1.257856189,Ballinrobe 8th May,1m2f Hcap,2026-05-08T17:22:00+00:00,IE,UK_IE_CORE,venue:ballinrobe,high
+1.257856196,Ballinrobe 8th May,1m2f Hcap,2026-05-08T17:52:00+00:00,IE,UK_IE_CORE,venue:ballinrobe,high
+1.257856203,Ballinrobe 8th May,1m2f Hcap,2026-05-08T18:22:00+00:00,IE,UK_IE_CORE,venue:ballinrobe,high
+1.257856212,Ballinrobe 8th May,1m5f Mdn,2026-05-08T18:52:00+00:00,IE,UK_IE_CORE,venue:ballinrobe,high
+1.257856219,Ballinrobe 8th May,1m5f Hcap,2026-05-08T19:22:00+00:00,IE,UK_IE_CORE,venue:ballinrobe,high
+1.257856226,Downpatrick 8th May,2m6f Mdn Hrd,2026-05-08T16:00:00+00:00,IE,UK_IE_CORE,venue:downpatrick,high
+1.257856233,Downpatrick 8th May,2m6f Hcap Hrd,2026-05-08T16:35:00+00:00,IE,UK_IE_CORE,venue:downpatrick,high
+1.257856263,Downpatrick 8th May,2m3f Mdn Hrd,2026-05-08T17:05:00+00:00,IE,UK_IE_CORE,venue:downpatrick,high
+1.257856271,Downpatrick 8th May,2m2f Hcap Hrd,2026-05-08T17:35:00+00:00,IE,UK_IE_CORE,venue:downpatrick,high
+1.257856278,Downpatrick 8th May,2m3f Hcap Chs,2026-05-08T18:05:00+00:00,IE,UK_IE_CORE,venue:downpatrick,high
+1.257856285,Downpatrick 8th May,3m Hcap Chs,2026-05-08T18:35:00+00:00,IE,UK_IE_CORE,venue:downpatrick,high
+1.257856292,Downpatrick 8th May,2m2f INHF,2026-05-08T19:05:00+00:00,IE,UK_IE_CORE,venue:downpatrick,high
+1.257886705,Killarney 9th May,2m1f Mdn Hrd,2026-05-09T12:22:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257886714,Killarney 9th May,2m1f Mdn Hrd,2026-05-09T12:53:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257886722,Killarney 9th May,2m1f Listed Hrd,2026-05-09T13:25:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257886729,Killarney 9th May,2m1f Hcap Hrd,2026-05-09T14:00:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257886735,Killarney 9th May,2m7f Nov Chs,2026-05-09T14:35:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257886742,Killarney 9th May,2m5f Beg Chs,2026-05-09T15:10:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257886749,Killarney 9th May,3m2f Hcap Chs,2026-05-09T15:45:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257886756,Killarney 9th May,2m1f INHF,2026-05-09T16:17:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257886762,Naas 9th May,5f Mdn,2026-05-09T12:33:00+00:00,IE,UK_IE_CORE,venue:naas,high
+1.257886769,Naas 9th May,5f Hcap,2026-05-09T13:03:00+00:00,IE,UK_IE_CORE,venue:naas,high
+1.257886777,Naas 9th May,6f Mdn,2026-05-09T13:35:00+00:00,IE,UK_IE_CORE,venue:naas,high
+1.257886784,Naas 9th May,6f Hcap,2026-05-09T14:10:00+00:00,IE,UK_IE_CORE,venue:naas,high
+1.257886791,Naas 9th May,6f Hcap,2026-05-09T14:45:00+00:00,IE,UK_IE_CORE,venue:naas,high
+1.257886798,Naas 9th May,1m Mdn,2026-05-09T15:20:00+00:00,IE,UK_IE_CORE,venue:naas,high
+1.257886804,Naas 9th May,1m2f Listed Stks,2026-05-09T15:57:00+00:00,IE,UK_IE_CORE,venue:naas,high
+1.257886810,Naas 9th May,1m2f Stks,2026-05-09T16:30:00+00:00,IE,UK_IE_CORE,venue:naas,high
+1.257887069,Warwick 9th May,3m Hcap Chs,2026-05-09T16:35:00+00:00,GB,UK_IE_CORE,venue:warwick,high
+1.257887076,Warwick 9th May,2m Mdn Hrd,2026-05-09T17:07:00+00:00,GB,UK_IE_CORE,venue:warwick,high
+1.257887083,Warwick 9th May,3m1f Hcap Hrd,2026-05-09T17:37:00+00:00,GB,UK_IE_CORE,venue:warwick,high
+1.257887090,Warwick 9th May,2m5f Hcap Hrd,2026-05-09T18:07:00+00:00,GB,UK_IE_CORE,venue:warwick,high
+1.257887096,Warwick 9th May,3m Hunt Chs,2026-05-09T18:37:00+00:00,GB,UK_IE_CORE,venue:warwick,high
+1.257887100,Warwick 9th May,2m NHF,2026-05-09T19:07:00+00:00,GB,UK_IE_CORE,venue:warwick,high
+1.257887128,Lingfield 9th May,1m2f Hcap,2026-05-09T11:55:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.257887134,Lingfield 9th May,1m4f Listed,2026-05-09T12:28:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.257887140,Lingfield 9th May,1m4f Listed,2026-05-09T12:58:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.257887148,Lingfield 9th May,7f Grp 3,2026-05-09T13:40:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.257887155,Lingfield 9th May,1m Hcap,2026-05-09T14:15:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.257887162,Lingfield 9th May,7f Hcap,2026-05-09T14:50:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.257887169,Lingfield 9th May,5f Hcap,2026-05-09T15:25:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.257887176,Leicester 9th May,5f Mdn Stks,2026-05-09T16:25:00+00:00,GB,UK_IE_CORE,venue:leicester,high
+1.257887183,Leicester 9th May,7f Nov Stks,2026-05-09T16:55:00+00:00,GB,UK_IE_CORE,venue:leicester,high
+1.257887190,Leicester 9th May,6f Hcap,2026-05-09T17:25:00+00:00,GB,UK_IE_CORE,venue:leicester,high
+1.257887196,Leicester 9th May,1m4f Hcap,2026-05-09T17:55:00+00:00,GB,UK_IE_CORE,venue:leicester,high
+1.257887203,Leicester 9th May,7f Hcap,2026-05-09T18:25:00+00:00,GB,UK_IE_CORE,venue:leicester,high
+1.257887210,Leicester 9th May,1m Hcap,2026-05-09T19:25:00+00:00,GB,UK_IE_CORE,venue:leicester,high
+1.257887217,Leicester 9th May,1m2f Hcap,2026-05-09T18:55:00+00:00,GB,UK_IE_CORE,venue:leicester,high
+1.257887223,Nottingham 9th May,6f Nov Stks,2026-05-09T12:38:00+00:00,GB,UK_IE_CORE,venue:nottingham,high
+1.257887229,Nottingham 9th May,1m Nov Stks,2026-05-09T13:08:00+00:00,GB,UK_IE_CORE,venue:nottingham,high
+1.257887236,Nottingham 9th May,1m Hcap,2026-05-09T13:50:00+00:00,GB,UK_IE_CORE,venue:nottingham,high
+1.257887243,Nottingham 9th May,1m Hcap,2026-05-09T14:25:00+00:00,GB,UK_IE_CORE,venue:nottingham,high
+1.257887250,Nottingham 9th May,5f Hcap,2026-05-09T15:00:00+00:00,GB,UK_IE_CORE,venue:nottingham,high
+1.257887257,Nottingham 9th May,5f Hcap,2026-05-09T15:35:00+00:00,GB,UK_IE_CORE,venue:nottingham,high
+1.257887263,Nottingham 9th May,1m6f Hcap,2026-05-09T16:10:00+00:00,GB,UK_IE_CORE,venue:nottingham,high
+1.257887267,Hexham 9th May,2m Nov Hrd,2026-05-09T14:20:00+00:00,GB,UK_IE_CORE,venue:hexham,high
+1.257887274,Hexham 9th May,2m Hcap Chs,2026-05-09T14:55:00+00:00,GB,UK_IE_CORE,venue:hexham,high
+1.257887281,Hexham 9th May,3m Hcap Chs,2026-05-09T15:30:00+00:00,GB,UK_IE_CORE,venue:hexham,high
+1.257887288,Hexham 9th May,3m Hunt Mdn Chs,2026-05-09T16:05:00+00:00,GB,UK_IE_CORE,venue:hexham,high
+1.257887294,Hexham 9th May,2m4f Hcap Hrd,2026-05-09T16:42:00+00:00,GB,UK_IE_CORE,venue:hexham,high
+1.257887301,Hexham 9th May,2m Hcap Hrd,2026-05-09T17:15:00+00:00,GB,UK_IE_CORE,venue:hexham,high
+1.257887307,Hexham 9th May,2m Hcap Hrd,2026-05-09T17:47:00+00:00,GB,UK_IE_CORE,venue:hexham,high
+1.257887314,Haydock 9th May,3m Hcap Hrd,2026-05-09T11:45:00+00:00,GB,UK_IE_CORE,venue:haydock,high
+1.257887321,Haydock 9th May,2m Hcap Hrd,2026-05-09T12:15:00+00:00,GB,UK_IE_CORE,venue:haydock,high
+1.257887330,Haydock 9th May,2m NHF,2026-05-09T12:48:00+00:00,GB,UK_IE_CORE,venue:haydock,high
+1.257887337,Haydock 9th May,1m4f Hcap,2026-05-09T13:30:00+00:00,GB,UK_IE_CORE,venue:haydock,high
+1.257887345,Haydock 9th May,1m Hcap,2026-05-09T14:05:00+00:00,GB,UK_IE_CORE,venue:haydock,high
+1.257887352,Haydock 9th May,7f Listed,2026-05-09T14:40:00+00:00,GB,UK_IE_CORE,venue:haydock,high
+1.257887358,Haydock 9th May,7f Hcap,2026-05-09T15:15:00+00:00,GB,UK_IE_CORE,venue:haydock,high
+1.257887366,Ascot 9th May,1m Hcap,2026-05-09T12:45:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257887373,Ascot 9th May,7f Hcap,2026-05-09T13:20:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257887382,Ascot 9th May,1m2f Hcap,2026-05-09T15:05:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257887389,Ascot 9th May,6f Nov Stks,2026-05-09T12:10:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257887396,Ascot 9th May,6f Hcap,2026-05-09T15:40:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257887405,Ascot 9th May,1m4f Hcap,2026-05-09T13:55:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257887411,Ascot 9th May,1m2f Hcap,2026-05-09T14:30:00+00:00,GB,UK_IE_CORE,venue:ascot,high
+1.257930820,Ludlow 10th May,2m Nov Hrd,2026-05-10T13:17:00+00:00,GB,UK_IE_CORE,venue:ludlow,high
+1.257930827,Ludlow 10th May,3m Nov Hcap Hrd,2026-05-10T13:52:00+00:00,GB,UK_IE_CORE,venue:ludlow,high
+1.257930833,Ludlow 10th May,3m Hcap Chs,2026-05-10T14:27:00+00:00,GB,UK_IE_CORE,venue:ludlow,high
+1.257930839,Ludlow 10th May,2m4f Hcap Chs,2026-05-10T15:37:00+00:00,GB,UK_IE_CORE,venue:ludlow,high
+1.257930844,Ludlow 10th May,2m Hcap Hrd,2026-05-10T15:02:00+00:00,GB,UK_IE_CORE,venue:ludlow,high
+1.257930851,Ludlow 10th May,2m5f Hcap Hrd,2026-05-10T16:10:00+00:00,GB,UK_IE_CORE,venue:ludlow,high
+1.257932558,Cork 10th May,2m1f Nov Hrd,2026-05-10T13:05:00+00:00,IE,UK_IE_CORE,venue:cork,high
+1.257932566,Cork 10th May,2m1f Mdn Hrd,2026-05-10T12:30:00+00:00,IE,UK_IE_CORE,venue:cork,high
+1.257932574,Cork 10th May,2m3f Mdn Hrd,2026-05-10T13:40:00+00:00,IE,UK_IE_CORE,venue:cork,high
+1.257932582,Cork 10th May,2m3f Hcap Hrd,2026-05-10T14:15:00+00:00,IE,UK_IE_CORE,venue:cork,high
+1.257932591,Cork 10th May,2m3f Hcap Hrd,2026-05-10T14:50:00+00:00,IE,UK_IE_CORE,venue:cork,high
+1.257932600,Cork 10th May,3m Mdn Hrd,2026-05-10T15:25:00+00:00,IE,UK_IE_CORE,venue:cork,high
+1.257932607,Cork 10th May,3m Hcap Hrd,2026-05-10T16:00:00+00:00,IE,UK_IE_CORE,venue:cork,high
+1.257932616,Cork 10th May,2m INHF,2026-05-10T16:30:00+00:00,IE,UK_IE_CORE,venue:cork,high
+1.257932623,Leopardstown 10th May,7f Mdn,2026-05-10T12:20:00+00:00,IE,UK_IE_CORE,venue:leopardstown,high
+1.257932630,Leopardstown 10th May,1m4f Mdn,2026-05-10T12:55:00+00:00,IE,UK_IE_CORE,venue:leopardstown,high
+1.257932637,Leopardstown 10th May,7f Grp3 Stks,2026-05-10T13:30:00+00:00,IE,UK_IE_CORE,venue:leopardstown,high
+1.257932644,Leopardstown 10th May,1m Listed,2026-05-10T14:05:00+00:00,IE,UK_IE_CORE,venue:leopardstown,high
+1.257932650,Leopardstown 10th May,1m2f Grp3 Stks,2026-05-10T14:40:00+00:00,IE,UK_IE_CORE,venue:leopardstown,high
+1.257932656,Leopardstown 10th May,1m2f Mdn,2026-05-10T15:15:00+00:00,IE,UK_IE_CORE,venue:leopardstown,high
+1.257932662,Leopardstown 10th May,1m2f Hcap,2026-05-10T15:50:00+00:00,IE,UK_IE_CORE,venue:leopardstown,high
+1.257932669,Leopardstown 10th May,1m4f Hcap,2026-05-10T16:20:00+00:00,IE,UK_IE_CORE,venue:leopardstown,high
+1.257973501,Roscommon 11th May,1m Mdn,2026-05-11T15:53:00+00:00,IE,UK_IE_CORE,venue:roscommon,high
+1.257973509,Roscommon 11th May,1m Hcap,2026-05-11T16:23:00+00:00,IE,UK_IE_CORE,venue:roscommon,high
+1.257973518,Roscommon 11th May,1m Hcap,2026-05-11T16:53:00+00:00,IE,UK_IE_CORE,venue:roscommon,high
+1.257973527,Roscommon 11th May,1m Hcap,2026-05-11T17:23:00+00:00,IE,UK_IE_CORE,venue:roscommon,high
+1.257973534,Roscommon 11th May,1m Hcap,2026-05-11T17:53:00+00:00,IE,UK_IE_CORE,venue:roscommon,high
+1.257973540,Roscommon 11th May,1m2f Cond Stks,2026-05-11T18:23:00+00:00,IE,UK_IE_CORE,venue:roscommon,high
+1.257973547,Roscommon 11th May,1m4f Hcap,2026-05-11T18:53:00+00:00,IE,UK_IE_CORE,venue:roscommon,high
+1.257973556,Roscommon 11th May,1m4f Mdn,2026-05-11T19:23:00+00:00,IE,UK_IE_CORE,venue:roscommon,high
+1.257973565,Killarney 11th May,2m6f Mdn Hrd,2026-05-11T15:35:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257973573,Killarney 11th May,2m4f Mdn Hrd,2026-05-11T16:05:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257973581,Killarney 11th May,2m4f Nov Hrd,2026-05-11T16:37:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257973588,Killarney 11th May,2m4f Hcap Hrd,2026-05-11T17:07:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257973595,Killarney 11th May,2m4f Grd3 Chs,2026-05-11T17:37:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257973603,Killarney 11th May,2m4f Hcap Chs,2026-05-11T18:07:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257973612,Killarney 11th May,2m7f Hunt Chs,2026-05-11T18:37:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257973619,Killarney 11th May,2m1f INHF,2026-05-11T19:07:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.257973711,Wolverhampton 11th May,6f Nov Stks,2026-05-11T17:30:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257973718,Wolverhampton 11th May,1m6f Hcap,2026-05-11T18:00:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257973725,Wolverhampton 11th May,1m1f Hcap,2026-05-11T18:30:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257973730,Wolverhampton 11th May,1m1f Nov Stks,2026-05-11T19:00:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257973738,Wolverhampton 11th May,1m1f Hcap,2026-05-11T19:30:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257973744,Wolverhampton 11th May,1m1f Hcap,2026-05-11T20:00:00+00:00,GB,UK_IE_CORE,venue:wolverhampton,high
+1.257973750,Southwell 11th May,3m Hcap Chs,2026-05-11T13:42:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257973756,Southwell 11th May,2m4f Nov Hcap Chs,2026-05-11T14:12:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257973762,Southwell 11th May,2m NHF,2026-05-11T14:42:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257973769,Southwell 11th May,2m NHF,2026-05-11T15:12:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257973776,Southwell 11th May,2m Nov Hcap Hrd,2026-05-11T15:42:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257973782,Southwell 11th May,2m Mdn Hrd,2026-05-11T16:17:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257973789,Southwell 11th May,2m4f Hcap Hrd,2026-05-11T16:47:00+00:00,GB,UK_IE_CORE,venue:southwell,high
+1.257973795,Catterick 11th May,7f Hcap,2026-05-11T13:30:00+00:00,GB,UK_IE_CORE,venue:catterick,high
+1.257973803,Catterick 11th May,7f Nov Stks,2026-05-11T14:00:00+00:00,GB,UK_IE_CORE,venue:catterick,high
+1.257973809,Catterick 11th May,2m Hcap,2026-05-11T14:30:00+00:00,GB,UK_IE_CORE,venue:catterick,high
+1.257973816,Catterick 11th May,5f Hcap,2026-05-11T15:00:00+00:00,GB,UK_IE_CORE,venue:catterick,high
+1.257973822,Catterick 11th May,1m4f Hcap,2026-05-11T15:30:00+00:00,GB,UK_IE_CORE,venue:catterick,high
+1.257973829,Catterick 11th May,6f Hcap,2026-05-11T16:00:00+00:00,GB,UK_IE_CORE,venue:catterick,high
+1.257973836,Windsor 11th May,1m2f Hcap,2026-05-11T16:12:00+00:00,GB,UK_IE_CORE,venue:windsor,high
+1.257973843,Windsor 11th May,1m2f Nov Stks,2026-05-11T16:42:00+00:00,GB,UK_IE_CORE,venue:windsor,high
+1.257973850,Windsor 11th May,6f Hcap,2026-05-11T17:17:00+00:00,GB,UK_IE_CORE,venue:windsor,high
+1.257973857,Windsor 11th May,6f Nov Stks,2026-05-11T17:47:00+00:00,GB,UK_IE_CORE,venue:windsor,high
+1.257973864,Windsor 11th May,5f Hcap,2026-05-11T18:17:00+00:00,GB,UK_IE_CORE,venue:windsor,high
+1.257973872,Windsor 11th May,1m Hcap,2026-05-11T18:47:00+00:00,GB,UK_IE_CORE,venue:windsor,high
+1.257973879,Windsor 11th May,1m3f Hcap,2026-05-11T19:17:00+00:00,GB,UK_IE_CORE,venue:windsor,high
+1.258017275,Hereford 12th May,3m1f Nov Hcap Chs,2026-05-12T13:38:00+00:00,GB,UK_IE_CORE,venue:hereford,high
+1.258017276,Hereford 12th May,2m5f Hcap Chs,2026-05-12T14:08:00+00:00,GB,UK_IE_CORE,venue:hereford,high
+1.258017278,Hereford 12th May,2m4f Nov Hrd,2026-05-12T14:38:00+00:00,GB,UK_IE_CORE,venue:hereford,high
+1.258017285,Hereford 12th May,2m4f Hcap Hrd,2026-05-12T15:45:00+00:00,GB,UK_IE_CORE,venue:hereford,high
+1.258017291,Hereford 12th May,3m2f Hcap Hrd,2026-05-12T15:10:00+00:00,GB,UK_IE_CORE,venue:hereford,high
+1.258017296,Hereford 12th May,2m NHF,2026-05-12T16:20:00+00:00,GB,UK_IE_CORE,venue:hereford,high
+1.258017301,Bath 12th May,5f Nov Stks,2026-05-12T13:20:00+00:00,GB,UK_IE_CORE,venue:bath,high
+1.258017308,Bath 12th May,6f Hcap,2026-05-12T13:50:00+00:00,GB,UK_IE_CORE,venue:bath,high
+1.258017314,Bath 12th May,6f Mdn Stks,2026-05-12T14:20:00+00:00,GB,UK_IE_CORE,venue:bath,high
+1.258017319,Bath 12th May,1m4f Hcap,2026-05-12T14:50:00+00:00,GB,UK_IE_CORE,venue:bath,high
+1.258017323,Bath 12th May,1m2f Hcap,2026-05-12T15:23:00+00:00,GB,UK_IE_CORE,venue:bath,high
+1.258017329,Bath 12th May,1m Hcap,2026-05-12T16:00:00+00:00,GB,UK_IE_CORE,venue:bath,high
+1.258017335,Bath 12th May,1m Arab Hcap,2026-05-12T16:30:00+00:00,GB,UK_IE_CORE,venue:bath,high
+1.258017341,Beverley 12th May,7f Mdn Stks,2026-05-12T13:30:00+00:00,GB,UK_IE_CORE,venue:beverley,high
+1.258017347,Beverley 12th May,5f Nov Stks,2026-05-12T14:00:00+00:00,GB,UK_IE_CORE,venue:beverley,high
+1.258017353,Beverley 12th May,5f Sell Stks,2026-05-12T14:30:00+00:00,GB,UK_IE_CORE,venue:beverley,high
+1.258017359,Beverley 12th May,5f Hcap,2026-05-12T15:00:00+00:00,GB,UK_IE_CORE,venue:beverley,high
+1.258017365,Beverley 12th May,1m Hcap,2026-05-12T15:35:00+00:00,GB,UK_IE_CORE,venue:beverley,high
+1.258017372,Beverley 12th May,1m2f Hcap,2026-05-12T16:10:00+00:00,GB,UK_IE_CORE,venue:beverley,high
+1.258017378,Lingfield 12th May,2m Hcap,2026-05-12T16:15:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.258017385,Lingfield 12th May,1m Nov Stks,2026-05-12T16:50:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.258017392,Lingfield 12th May,7f Nov Stks,2026-05-12T17:20:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.258017399,Lingfield 12th May,7f Hcap,2026-05-12T17:50:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.258017406,Lingfield 12th May,1m Hcap,2026-05-12T18:20:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.258017413,Lingfield 12th May,7f Hcap,2026-05-12T18:50:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.258017420,Lingfield 12th May,1m4f Hcap,2026-05-12T19:20:00+00:00,GB,UK_IE_CORE,venue:lingfield,high
+1.258019099,Sligo 12th May,2m2f Mdn Hrd,2026-05-12T16:27:00+00:00,IE,UK_IE_CORE,venue:sligo,high
+1.258019107,Sligo 12th May,2m2f Mdn Hrd,2026-05-12T16:58:00+00:00,IE,UK_IE_CORE,venue:sligo,high
+1.258019117,Sligo 12th May,2m2f Hcap Hrd,2026-05-12T17:28:00+00:00,IE,UK_IE_CORE,venue:sligo,high
+1.258019126,Sligo 12th May,2m4f Mdn Hrd,2026-05-12T17:58:00+00:00,IE,UK_IE_CORE,venue:sligo,high
+1.258019133,Sligo 12th May,2m4f Hcap Hrd,2026-05-12T18:28:00+00:00,IE,UK_IE_CORE,venue:sligo,high
+1.258019164,Sligo 12th May,3m2f Hcap Hrd,2026-05-12T18:58:00+00:00,IE,UK_IE_CORE,venue:sligo,high
+1.258019173,Sligo 12th May,2m2f INHF,2026-05-12T19:28:00+00:00,IE,UK_IE_CORE,venue:sligo,high
+1.258019180,Killarney 12th May,1m Mdn,2026-05-12T17:10:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.258019187,Killarney 12th May,1m Mdn,2026-05-12T16:05:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.258019193,Killarney 12th May,1m Cond Stks,2026-05-12T16:40:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.258019200,Killarney 12th May,1m Hcap,2026-05-12T17:40:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.258019209,Killarney 12th May,1m3f Hcap,2026-05-12T18:10:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.258019216,Killarney 12th May,2m1f Hcap,2026-05-12T18:40:00+00:00,IE,UK_IE_CORE,venue:killarney,high
+1.258019222,Killarney 12th May,1m6f Cond Stks,2026-05-12T19:10:00+00:00,IE,UK_IE_CORE,venue:killarney,high

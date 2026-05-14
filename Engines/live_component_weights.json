@@ -1,0 +1,22 @@
+{
+  "generated_from": "dynamic_weight_engine_v11",
+  "generated_at_utc": "2026-05-11T05:30:46.793415+00:00",
+  "mode": "paper_scoring_only",
+  "safety": {
+    "min_weight": 0.75,
+    "max_weight": 1.25,
+    "note": "Weights affect scoring only. They do not hard-reject candidates and must not be used for live betting without separate validation."
+  },
+  "component_weights": {
+    "adaptive_time_score": 1.0,
+    "adaptive_odds_score": 1.0,
+    "spread_score": 1.0,
+    "liquidity_score": 1.0,
+    "depth_score": 1.0,
+    "momentum_score": 1.0,
+    "acceleration_score": 1.0,
+    "profit_score": 1.0
+  },
+  "temporal_preference": {},
+  "evidence": []
+}
