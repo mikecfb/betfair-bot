@@ -1,0 +1,28 @@
+AUS Region Lab v16.7 test results
+=================================
+
+Unit test:
+  Command: PYTHONPATH=/mnt/data/aus_region_lab_v16_7 python3 -m unittest /mnt/data/aus_region_lab_v16_7/tests/test_aus_region_lab.py
+  Result: OK
+
+Real uploaded AUS export smoke test:
+  Input rows: 20,000 AUS rows
+  Markets: 50
+  Runners: 465
+  Scan timestamps: 55
+  Median scans per runner: 54.0
+  30-second label coverage: 97.67%
+  Date span: 0.89 hours
+  Readiness: COLLECT_MORE_BEFORE_PAPER_TRADING
+
+Reason readiness remains closed:
+  - Fewer than 50,000 AUS candidate rows
+  - Fewer than 150 AUS markets
+  - Fewer than 500 scan timestamps
+  - Less than two full AUS racing days
+
+Files generated successfully in sample_outputs/real_uploaded_test/:
+  - aus_runner_timelines_v16_7.csv
+  - aus_regime_summary_v16_7.csv
+  - aus_strategy_hypotheses_v16_7.csv
+  - aus_readiness_report_v16_7.json
