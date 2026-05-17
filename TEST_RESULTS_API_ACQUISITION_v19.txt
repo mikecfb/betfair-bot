@@ -1,0 +1,17 @@
+API-Efficient Acquisition & Replay Integrity Framework v19 Test Results
+
+Smoke run: PASS
+Python compile: PASS
+Representative export ingestion: PASS
+Adaptive acquisition plan generated: PASS
+Replay integrity report generated: PASS
+Session recovery design generated: PASS
+Streaming vs polling assessment generated: PASS
+Static API/order-placement scan: PASS
+
+Smoke stdout:
+
+
+Honest result:
+The framework produces useful local-export diagnostics and acquisition planning.
+It does not call Betfair or modify scanner behaviour.
