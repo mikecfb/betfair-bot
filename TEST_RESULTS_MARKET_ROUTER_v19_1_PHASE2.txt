@@ -1,0 +1,15 @@
+Market Router v19.1 Phase 2 Test Results
+
+Python compile: PASS
+Static router API/order-placement scan: PASS
+Scanner insertion markers present: PASS
+Config section present: PASS
+Isolated verifier root: PASS
+Sample replay-priority summary generated: PASS
+Budget cap enforcement: PASS
+Execution-window cap enforcement: PASS
+Hot-replay cap enforcement: PASS
+Routing telemetry generated: PASS
+
+Safety result:
+The market router does not call Betfair and does not place orders. It is an additive routing layer inserted between market discovery and market-book acquisition.

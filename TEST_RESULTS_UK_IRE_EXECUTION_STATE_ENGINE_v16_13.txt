@@ -1,0 +1,37 @@
+UK/IRE Adaptive Execution State Engine v16.13 Test Results
+
+Smoke run: PASS
+Verify script: PASS
+API compliance: PASS_RESEARCH_ONLY
+API calls: 0
+Places orders: False
+Rows processed: 546
+Unique trades: 93
+Status: EDGE_TOO_FRAGILE
+
+State counts:
+{
+  "EXECUTION_HOSTILE": 234,
+  "EXECUTION_FAVOURABLE": 184,
+  "EXECUTION_NEUTRAL": 128
+}
+
+Favourable pool:
+{
+  "rows": 184,
+  "trades": 46,
+  "avg_execution_adjusted_expectancy_ticks": -0.1486,
+  "positive_expectancy_rate": 42.391,
+  "avg_execution_score": 70.35
+}
+
+Hostile pool:
+{
+  "rows": 234,
+  "trades": 72,
+  "avg_execution_adjusted_expectancy_ticks": -1.8384,
+  "positive_expectancy_rate": 0.0
+}
+
+Interpretation:
+The engine is research-only and successfully generated detail, summary, walk-forward, dashboard, recommendation, and compliance outputs. On the available v16.10 delayed-entry replay data, the favourable pool remains negative on execution-adjusted expectancy. This indicates the remaining edge is still fragile without stronger execution-state validation and fresh walk-forward evidence.

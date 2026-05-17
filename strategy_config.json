@@ -110,5 +110,31 @@
     "candidate_threshold": 70,
     "schedule_refresh_hours": 12,
     "api_budget_note": "Research/paper-only adaptive cadence. It never places orders and keeps existing Betfair API chunking/projection safety."
+  },
+  "market_router_v19_1": {
+    "enabled": true,
+    "safe_mode": false,
+    "global_market_book_budget_per_cycle": 16,
+    "max_hot_replay_markets": 6,
+    "max_execution_window_markets": 2,
+    "min_discovery_markets_per_cycle": 8,
+    "min_watchlist_markets_per_cycle": 3,
+    "discovery_interval_seconds": 180,
+    "watchlist_interval_seconds": 45,
+    "hot_replay_interval_seconds": 12,
+    "execution_window_interval_seconds": 4,
+    "execution_window_min_minutes": 2.0,
+    "execution_window_max_minutes": 12.0,
+    "hot_replay_soft_max_minutes": 120.0,
+    "discovery_starvation_seconds": 360,
+    "watchlist_starvation_seconds": 180,
+    "hot_replay_decay_seconds": 600,
+    "execution_window_decay_seconds": 120,
+    "saturation_utilisation_threshold_percent": 90.0,
+    "replay_summary_stale_minutes": 30.0,
+    "fallback_poll_all_if_no_replay_priority": true,
+    "base_loop_sleep_seconds": 60,
+    "minimum_loop_sleep_seconds": 4,
+    "api_budget_note": "v19.1 Phase 2 additive per-market routing. Router does not call Betfair and never places orders."
   }
 }

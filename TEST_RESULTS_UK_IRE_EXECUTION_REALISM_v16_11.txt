@@ -1,0 +1,14 @@
+UK/IRE Execution Realism Lab v16.11 Test Results
+
+Smoke run: PASS
+Pytest: PASS
+API compliance: PASS
+Rows processed: 546
+Unique trades: 93
+Best base delay: 30.0s
+Best base avg net realistic ticks: 0.0038
+Best base positive net rate: 36.96%
+Best conservative delay: 30.0s
+Best conservative avg net realistic ticks: -0.116
+
+Important: These are scenario estimates, not proof of live profitability. Current CSVs do not contain full queue or order-stream truth.

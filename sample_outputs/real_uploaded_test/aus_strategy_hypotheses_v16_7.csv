@@ -1,0 +1,146 @@
+research_score,behaviour_regime,time_bucket,liquidity_band,spread_band,rows,markets,runners,strict_survival_rate,next_shortening_rate,move_30s_rate,move_60s_rate,avg_ticks_next,avg_spread_ticks,avg_total_matched,hypothesis
+45.6,AUS_STRICT_QUALITY_FLOW,60-120m,ELITE,FAIR,4,2,3,100.0,25.0,25.0,25.0,-0.12750000000000006,4.75,776.245,"Prioritise as AUS paper-trade candidate pool, subject to walk-forward validation."
+41.0,AUS_NEUTRAL_WATCH,15-30m,ELITE,WIDE,499,9,65,0.0,16.43,16.87,16.67,-0.30590534979423867,7.973947895791583,815.5896793587175,Monitor only until more continuity confirms edge.
+39.6,AUS_NEUTRAL_WATCH,30-60m,HIGH,WIDE,360,9,36,0.0,13.33,13.6,12.18,0.18215297450424928,8.675,149.02761111111113,Monitor only until more continuity confirms edge.
+39.5,AUS_STRICT_QUALITY_FLOW,15-30m,ELITE,TIGHT,2,1,2,100.0,0.0,0.0,0.0,-0.11999999999999966,1.5,3646.01,"Prioritise as AUS paper-trade candidate pool, subject to walk-forward validation."
+39.4,AUS_NEUTRAL_WATCH,60-120m,ELITE,WIDE,291,2,17,0.0,10.31,10.34,11.38,0.17131034482758623,7.621993127147766,1070.386941580756,Monitor only until more continuity confirms edge.
+39.3,AUS_STRICT_QUALITY_FLOW,15-30m,ELITE,FAIR,12,3,9,100.0,0.0,0.0,0.0,-0.38333333333333336,4.333333333333333,1948.1508333333331,"Prioritise as AUS paper-trade candidate pool, subject to walk-forward validation."
+39.0,AUS_NEUTRAL_WATCH,60-120m,HIGH,WIDE,296,9,34,0.0,10.14,10.31,11.34,0.11405498281786941,8.280405405405405,116.6252027027027,Monitor only until more continuity confirms edge.
+38.4,AUS_STRICT_QUALITY_FLOW,10-15m,ELITE,FAIR,4,3,4,100.0,0.0,0.0,0.0,-2.375,4.25,3715.6075,"Prioritise as AUS paper-trade candidate pool, subject to walk-forward validation."
+38.3,AUS_NEUTRAL_WATCH,120m+,HIGH,WIDE,273,5,13,0.0,7.69,7.92,8.3,-0.1339622641509434,8.245421245421245,132.44249084249086,Monitor only until more continuity confirms edge.
+37.9,AUS_NEUTRAL_WATCH,60-120m,MID,WIDE,487,7,27,0.0,6.78,6.96,7.4,0.13987341772151898,8.519507186858316,24.905154004106777,Monitor only until more continuity confirms edge.
+37.7,AUS_STRICT_QUALITY_FLOW,30-60m,ELITE,FAIR,2,1,2,100.0,0.0,0.0,0.0,0.0,5.0,2148.495,"Prioritise as AUS paper-trade candidate pool, subject to walk-forward validation."
+37.5,AUS_NEUTRAL_WATCH,30-60m,ELITE,WIDE,461,7,46,0.0,5.42,5.52,6.4,0.028476821192052984,8.383947939262473,546.2719956616053,Monitor only until more continuity confirms edge.
+37.1,AUS_NEUTRAL_WATCH,5-10m,MID,WIDE,1,1,1,0.0,100.0,100.0,100.0,25.0,6.0,4.22,Monitor only until more continuity confirms edge.
+36.9,AUS_WIDE_SPREAD_CHAOS,15-30m,ELITE,VERY_WIDE,383,9,45,0.0,13.32,13.46,14.78,-0.5278100263852242,14.590078328981724,839.6500522193211,Monitor only until more continuity confirms edge.
+36.3,AUS_NEUTRAL_WATCH,15-30m,ELITE,FAIR,168,8,36,0.0,26.79,27.61,28.22,1.6199386503067486,4.196428571428571,1335.1663690476191,Monitor only until more continuity confirms edge.
+35.7,AUS_WIDE_SPREAD_CHAOS,60-120m,ELITE,VERY_WIDE,514,2,20,0.0,9.73,9.88,12.65,-0.1309288537549407,14.990272373540856,848.7399610894942,Monitor only until more continuity confirms edge.
+35.6,AUS_LATE_STEAM_LIQUID,5-10m,ELITE,TIGHT,5,3,4,60.0,20.0,20.0,40.0,-0.2,2.0,2105.93,Test controlled steam-follow entry only when spread/liquidity filters are met.
+35.3,AUS_WIDE_SPREAD_CHAOS,30-60m,HIGH,VERY_WIDE,566,9,65,0.0,10.78,11.13,11.68,-0.14810218978102188,16.153710247349824,159.3682332155477,Monitor only until more continuity confirms edge.
+35.1,AUS_FAVOURITE_DRIFT_RISK,2-5m,ELITE,WIDE,1,1,1,0.0,100.0,100.0,100.0,0.14000000000000012,10.0,739.96,Test avoidance/fade logic; do not back unless reversion is proven.
+34.5,AUS_WIDE_SPREAD_CHAOS,60-120m,HIGH,VERY_WIDE,1456,10,75,0.0,7.07,7.2,7.97,-0.05005594405594405,15.403159340659341,131.33076923076922,Monitor only until more continuity confirms edge.
+33.6,AUS_NEUTRAL_WATCH,120m+,MID,WIDE,229,6,12,0.0,0.44,0.44,0.44,-0.07743362831858407,8.008733624454148,36.90484716157206,Monitor only until more continuity confirms edge.
+33.5,AUS_WIDE_SPREAD_CHAOS,30-60m,ELITE,VERY_WIDE,428,7,41,0.0,4.44,4.47,4.94,-0.15035294117647058,15.796728971962617,435.88352803738314,Monitor only until more continuity confirms edge.
+33.5,AUS_WIDE_SPREAD_CHAOS,120m+,ELITE,VERY_WIDE,232,2,16,0.0,13.36,13.36,14.66,0.01508620689655172,16.95689655172414,361.21340517241384,Monitor only until more continuity confirms edge.
+33.0,AUS_LATE_STEAM_LIQUID,5-10m,ELITE,FAIR,37,7,22,37.84,29.73,29.73,32.43,0.4864864864864865,3.864864864864865,3301.2275675675673,Test controlled steam-follow entry only when spread/liquidity filters are met.
+32.8,AUS_WIDE_SPREAD_CHAOS,120m+,HIGH,VERY_WIDE,1240,6,44,0.0,3.71,3.77,4.76,-0.025701394585726005,16.773387096774194,132.5591612903226,Monitor only until more continuity confirms edge.
+32.7,AUS_WIDE_SPREAD_CHAOS,30-60m,MID,VERY_WIDE,329,5,26,0.0,4.56,4.66,4.35,-0.01009316770186335,17.24924012158055,11.717112462006078,Monitor only until more continuity confirms edge.
+32.5,AUS_WIDE_SPREAD_CHAOS,60-120m,MID,VERY_WIDE,1347,8,55,0.0,3.04,3.09,4.06,-0.07486079759217458,17.13140311804009,24.387735708982923,Monitor only until more continuity confirms edge.
+31.8,AUS_WIDE_SPREAD_CHAOS,120m+,MID,VERY_WIDE,1400,8,57,0.0,0.93,0.95,0.95,-0.02081513828238719,16.870714285714286,17.89740714285714,Monitor only until more continuity confirms edge.
+30.4,AUS_WIDE_SPREAD_CHAOS,120m+,MID,BROKEN,446,4,11,0.0,1.12,1.14,1.37,-0.016605922551252844,53.71748878923767,10.73457399103139,Monitor only until more continuity confirms edge.
+30.4,AUS_WIDE_SPREAD_CHAOS,60-120m,LOW,VERY_WIDE,712,5,24,0.0,0.0,0.0,0.0,-0.019539568345323742,19.179775280898877,0.0,Monitor only until more continuity confirms edge.
+30.2,AUS_WIDE_SPREAD_CHAOS,120m+,LOW,VERY_WIDE,969,13,36,0.0,0.62,0.63,0.42,-0.013220696937697993,22.51702786377709,0.0016511867905056761,Monitor only until more continuity confirms edge.
+30.0,AUS_WIDE_SPREAD_CHAOS,120m+,LOW,BROKEN,2587,13,75,0.0,0.08,0.08,0.12,-0.005565217391304347,55.00270583687669,0.0009277155005798223,Monitor only until more continuity confirms edge.
+30.0,AUS_WIDE_SPREAD_CHAOS,60-120m,LOW,BROKEN,268,5,12,0.0,0.0,0.0,0.0,-0.007824427480916028,57.57462686567164,0.0,Monitor only until more continuity confirms edge.
+29.9,AUS_NEUTRAL_WATCH,5-10m,ELITE,WIDE,137,9,56,0.0,24.09,24.09,24.09,-0.8557664233576642,7.627737226277373,2075.491386861314,Monitor only until more continuity confirms edge.
+29.7,AUS_LATE_STEAM_LIQUID,2-5m,ELITE,FAIR,28,8,21,42.86,17.86,17.86,17.86,-2.725357142857143,3.7857142857142856,5159.683571428572,Test controlled steam-follow entry only when spread/liquidity filters are met.
+29.6,AUS_EARLY_OR_MID_STEAM,15-30m,ELITE,TIGHT,1,1,1,0.0,100.0,100.0,0.0,5.0,1.0,5770.67,Test controlled steam-follow entry only when spread/liquidity filters are met.
+28.4,AUS_NEUTRAL_WATCH,0-2m,ELITE,TIGHT,100,9,63,0.0,15.0,31.25,25.0,7.758333333333334,1.45,8110.2258999999995,Monitor only until more continuity confirms edge.
+27.2,AUS_NEUTRAL_WATCH,10-15m,ELITE,WIDE,134,7,50,0.0,17.16,17.56,16.79,-0.22877862595419848,7.977611940298507,1459.0288059701493,Monitor only until more continuity confirms edge.
+27.0,AUS_LATE_STEAM_LIQUID,2-5m,ELITE,TIGHT,9,5,8,44.44,11.11,11.11,11.11,1.4777777777777779,1.4444444444444444,6397.137777777778,Test controlled steam-follow entry only when spread/liquidity filters are met.
+26.7,AUS_NEUTRAL_WATCH,5-10m,ELITE,FAIR,81,8,40,0.0,30.86,30.86,28.4,-1.1350617283950617,4.1234567901234565,2829.742839506173,Monitor only until more continuity confirms edge.
+26.6,AUS_WIDE_SPREAD_CHAOS,60-120m,MID,BROKEN,216,5,10,0.0,2.31,2.36,1.89,-0.006698113207547167,36.013888888888886,13.544027777777776,Monitor only until more continuity confirms edge.
+26.4,AUS_NEUTRAL_WATCH,10-15m,ELITE,TIGHT,10,2,5,0.0,50.0,50.0,60.0,8.85,1.6,5089.853,Monitor only until more continuity confirms edge.
+25.7,AUS_NEUTRAL_WATCH,5-10m,ELITE,TIGHT,35,5,16,0.0,40.0,40.0,42.86,-2.8485714285714283,1.5714285714285714,3253.002285714286,Monitor only until more continuity confirms edge.
+25.6,AUS_NEUTRAL_WATCH,2-5m,ELITE,FAIR,78,11,54,0.0,28.21,28.95,25.0,-2.4269736842105263,3.8974358974358974,3746.6555128205127,Monitor only until more continuity confirms edge.
+25.3,AUS_NEUTRAL_WATCH,30-60m,ELITE,FAIR,121,5,10,0.0,9.09,9.32,11.02,0.051694915254237285,4.305785123966942,643.4347933884297,Monitor only until more continuity confirms edge.
+25.0,AUS_NEUTRAL_WATCH,2-5m,ELITE,TIGHT,66,10,41,0.0,30.3,30.77,16.92,-0.1992307692307691,1.4090909090909092,6810.638333333333,Monitor only until more continuity confirms edge.
+24.9,AUS_LATE_STEAM_LIQUID,0-2m,ELITE,FAIR,18,8,14,0.0,27.78,55.56,60.0,-0.1822222222222224,3.2777777777777777,6494.189444444444,Test controlled steam-follow entry only when spread/liquidity filters are met.
+24.5,AUS_FAVOURITE_DRIFT_RISK,2-5m,ELITE,TIGHT,2,2,2,0.0,50.0,50.0,50.0,-0.02499999999999991,1.5,5393.91,Test avoidance/fade logic; do not back unless reversion is proven.
+24.2,AUS_EARLY_OR_MID_STEAM,15-30m,ELITE,WIDE,109,9,44,1.83,14.68,14.68,18.35,-1.458165137614679,8.36697247706422,1416.6155963302754,Test controlled steam-follow entry only when spread/liquidity filters are met.
+23.7,AUS_NEUTRAL_WATCH,10-15m,ELITE,FAIR,78,6,28,0.0,23.08,25.35,16.9,1.0950704225352113,4.32051282051282,1889.639230769231,Monitor only until more continuity confirms edge.
+23.7,AUS_NEUTRAL_WATCH,10-15m,HIGH,FAIR,2,1,1,0.0,50.0,50.0,50.0,7.5,3.0,197.43,Monitor only until more continuity confirms edge.
+23.6,AUS_EARLY_OR_MID_STEAM,5-10m,ELITE,WIDE,50,8,31,10.0,26.0,26.0,32.0,-2.3457999999999997,7.58,2511.8196,Test controlled steam-follow entry only when spread/liquidity filters are met.
+23.0,AUS_NEUTRAL_WATCH,120m+,ELITE,FAIR,2,2,2,0.0,50.0,50.0,50.0,3.0,4.5,286.52,Monitor only until more continuity confirms edge.
+22.5,AUS_NEUTRAL_WATCH,15-30m,ELITE,TIGHT,51,5,12,0.0,25.49,26.0,20.0,1.9639999999999997,1.6274509803921569,1655.6739215686273,Monitor only until more continuity confirms edge.
+22.4,AUS_NEUTRAL_WATCH,60-120m,ELITE,FAIR,91,2,4,0.0,12.09,12.09,13.19,0.04285714285714287,4.450549450549451,942.6475824175825,Monitor only until more continuity confirms edge.
+21.9,AUS_FAVOURITE_DRIFT_RISK,0-2m,ELITE,FAIR,5,4,4,0.0,40.0,40.0,50.0,-0.07199999999999993,3.4,4994.088,Test avoidance/fade logic; do not back unless reversion is proven.
+21.6,AUS_NEUTRAL_WATCH,10-15m,HIGH,WIDE,5,1,1,0.0,40.0,40.0,60.0,1.6,6.0,205.512,Monitor only until more continuity confirms edge.
+21.3,AUS_WIDE_SPREAD_CHAOS,30-60m,MID,BROKEN,173,4,12,0.0,1.73,1.74,1.74,0.0002906976744186062,55.91329479768786,4.9821965317919075,Monitor only until more continuity confirms edge.
+21.1,AUS_WIDE_SPREAD_CHAOS,5-10m,ELITE,VERY_WIDE,101,9,42,0.0,22.77,22.77,18.81,-1.7678217821782178,14.900990099009901,1458.8746534653465,Monitor only until more continuity confirms edge.
+21.0,AUS_FAVOURITE_DRIFT_RISK,5-10m,ELITE,WIDE,2,2,2,0.0,50.0,50.0,50.0,0.020000000000000018,8.5,4597.110000000001,Test avoidance/fade logic; do not back unless reversion is proven.
+20.1,AUS_WIDE_SPREAD_CHAOS,5-10m,MID,VERY_WIDE,5,1,5,0.0,60.0,60.0,60.0,0.41,17.0,4.22,Monitor only until more continuity confirms edge.
+19.7,AUS_EARLY_OR_MID_STEAM,2-5m,ELITE,WIDE,23,8,18,17.39,17.39,18.18,18.18,-2.0022727272727274,7.217391304347826,2226.668695652174,Test controlled steam-follow entry only when spread/liquidity filters are met.
+19.5,AUS_LATE_STEAM_LIQUID,0-2m,ELITE,TIGHT,19,6,18,0.0,15.79,37.5,25.0,0.43124999999999997,1.3157894736842106,9163.914736842105,Test controlled steam-follow entry only when spread/liquidity filters are met.
+19.5,AUS_NEUTRAL_WATCH,60-120m,HIGH,FAIR,84,6,7,0.0,4.76,4.88,6.1,0.03048780487804878,4.369047619047619,135.19535714285715,Monitor only until more continuity confirms edge.
+19.0,AUS_WIDE_SPREAD_CHAOS,30-60m,HIGH,BROKEN,142,5,11,0.0,6.34,6.43,6.43,-0.2414285714285714,31.267605633802816,146.94591549295774,Monitor only until more continuity confirms edge.
+18.6,AUS_FAVOURITE_DRIFT_RISK,5-10m,ELITE,FAIR,7,3,3,0.0,28.57,28.57,42.86,-0.0028571428571428597,4.571428571428571,2014.0142857142857,Test avoidance/fade logic; do not back unless reversion is proven.
+18.2,AUS_WIDE_SPREAD_CHAOS,30-60m,LOW,VERY_WIDE,137,2,7,0.0,0.73,0.73,0.73,0.0036496350364963502,16.824817518248175,0.0,Monitor only until more continuity confirms edge.
+17.9,AUS_NEUTRAL_WATCH,120m+,MID,FAIR,11,1,1,0.0,27.27,27.27,36.36,1.8181818181818181,5.0,7.833636363636364,Monitor only until more continuity confirms edge.
+17.8,AUS_NEUTRAL_WATCH,0-2m,ELITE,FAIR,47,10,40,0.0,14.89,20.0,5.88,-3.2617142857142856,3.851063829787234,5975.843191489362,Monitor only until more continuity confirms edge.
+17.7,AUS_NEUTRAL_WATCH,2-5m,ELITE,WIDE,63,10,39,0.0,12.7,13.56,11.86,-1.0196610169491527,7.365079365079365,3102.4293650793647,Monitor only until more continuity confirms edge.
+17.6,AUS_EARLY_OR_MID_STEAM,10-15m,ELITE,WIDE,38,7,24,10.53,10.53,10.53,18.42,-2.6936842105263157,8.078947368421053,1967.0684210526317,Test controlled steam-follow entry only when spread/liquidity filters are met.
+17.3,AUS_WIDE_SPREAD_CHAOS,10-15m,ELITE,VERY_WIDE,90,7,27,0.0,11.11,11.76,12.94,-0.35905882352941176,14.144444444444444,1571.4303333333335,Monitor only until more continuity confirms edge.
+17.0,AUS_WIDE_SPREAD_CHAOS,120m+,HIGH,BROKEN,131,4,5,0.0,3.82,3.94,5.51,0.0007874015748031504,33.030534351145036,147.35458015267176,Monitor only until more continuity confirms edge.
+17.0,AUS_WIDE_SPREAD_CHAOS,60-120m,HIGH,BROKEN,110,5,8,0.0,11.82,11.93,13.76,-0.008256880733944974,33.10909090909091,111.06381818181819,Monitor only until more continuity confirms edge.
+16.9,AUS_NEUTRAL_WATCH,60-120m,MID,FAIR,63,3,4,0.0,4.76,4.76,3.17,0.0063492063492063405,3.9523809523809526,17.593492063492064,Monitor only until more continuity confirms edge.
+16.6,AUS_EARLY_OR_MID_STEAM,60-120m,ELITE,WIDE,31,2,10,9.68,12.9,12.9,12.9,0.5645161290322579,7.806451612903226,1287.5835483870967,Test controlled steam-follow entry only when spread/liquidity filters are met.
+16.6,AUS_FAVOURITE_DRIFT_RISK,5-10m,ELITE,VERY_WIDE,7,5,5,0.0,42.86,42.86,42.86,0.007142857142857181,14.285714285714286,1336.517142857143,Test avoidance/fade logic; do not back unless reversion is proven.
+16.6,AUS_NEUTRAL_WATCH,60-120m,ELITE,TIGHT,46,1,3,0.0,6.52,6.52,4.35,0.10869565217391303,1.2391304347826086,1048.0878260869565,Monitor only until more continuity confirms edge.
+16.4,AUS_EARLY_OR_MID_STEAM,10-15m,ELITE,TIGHT,3,1,1,0.0,33.33,33.33,0.0,-1.6666666666666667,1.3333333333333333,6299.610000000001,Test controlled steam-follow entry only when spread/liquidity filters are met.
+16.4,AUS_FAVOURITE_DRIFT_RISK,10-15m,ELITE,WIDE,3,2,2,0.0,33.33,33.33,33.33,0.023333333333333355,8.0,2474.14,Test avoidance/fade logic; do not back unless reversion is proven.
+16.2,AUS_WIDE_SPREAD_CHAOS,2-5m,ELITE,VERY_WIDE,34,6,18,0.0,26.47,27.27,36.36,-1.7754545454545454,13.852941176470589,798.5802941176471,Monitor only until more continuity confirms edge.
+15.9,AUS_EARLY_OR_MID_STEAM,10-15m,ELITE,FAIR,7,3,6,0.0,28.57,28.57,14.29,0.3285714285714287,4.142857142857143,3823.808571428571,Test controlled steam-follow entry only when spread/liquidity filters are met.
+15.6,AUS_LOW_LIQUIDITY_NOISE,10-15m,LOW,WIDE,5,1,1,0.0,20.0,20.0,40.0,0.0,6.0,0.0,Monitor only until more continuity confirms edge.
+15.3,AUS_EARLY_OR_MID_STEAM,15-30m,ELITE,FAIR,31,7,17,0.0,9.68,10.34,17.24,0.8758620689655173,4.387096774193548,1192.5364516129032,Test controlled steam-follow entry only when spread/liquidity filters are met.
+15.2,AUS_WIDE_SPREAD_CHAOS,5-10m,HIGH,BROKEN,2,1,2,0.0,50.0,50.0,50.0,-1.0000000000000002,38.0,66.48,Monitor only until more continuity confirms edge.
+14.9,AUS_NEUTRAL_WATCH,30-60m,HIGH,TIGHT,24,1,1,0.0,8.33,8.7,13.04,0.15217391304347827,2.0,186.85458333333335,Monitor only until more continuity confirms edge.
+14.7,AUS_NEUTRAL_WATCH,120m+,HIGH,FAIR,14,1,1,0.0,14.29,15.38,23.08,3.0,4.571428571428571,249.73,Monitor only until more continuity confirms edge.
+14.5,AUS_NEUTRAL_WATCH,0-2m,ELITE,WIDE,25,6,19,0.0,8.0,15.38,28.57,-6.253846153846154,7.32,3056.4208000000003,Monitor only until more continuity confirms edge.
+14.0,AUS_FAVOURITE_DRIFT_RISK,2-5m,ELITE,FAIR,6,4,4,0.0,16.67,16.67,16.67,-0.01833333333333335,3.5,7725.365000000001,Test avoidance/fade logic; do not back unless reversion is proven.
+13.7,AUS_FAVOURITE_DRIFT_RISK,10-15m,MID,BROKEN,3,1,1,0.0,33.33,33.33,66.67,0.16666666666666666,47.333333333333336,1.07,Test avoidance/fade logic; do not back unless reversion is proven.
+13.7,AUS_FAVOURITE_DRIFT_RISK,10-15m,HIGH,VERY_WIDE,3,1,1,0.0,33.33,33.33,66.67,0.020000000000000018,20.333333333333332,215.39666666666668,Test avoidance/fade logic; do not back unless reversion is proven.
+13.6,AUS_WIDE_SPREAD_CHAOS,10-15m,HIGH,VERY_WIDE,43,2,12,0.0,23.26,23.26,23.26,0.08976744186046512,17.046511627906977,207.79395348837207,Monitor only until more continuity confirms edge.
+12.8,AUS_NEUTRAL_WATCH,15-30m,HIGH,WIDE,30,4,11,0.0,10.0,10.34,10.34,0.06551724137931039,7.766666666666667,155.99633333333335,Monitor only until more continuity confirms edge.
+12.7,AUS_EARLY_OR_MID_STEAM,30-60m,HIGH,WIDE,38,6,14,0.0,10.53,10.53,5.26,-0.4289473684210526,8.921052631578947,132.48105263157893,Test controlled steam-follow entry only when spread/liquidity filters are met.
+12.4,AUS_FAVOURITE_DRIFT_RISK,10-15m,ELITE,VERY_WIDE,3,2,2,0.0,33.33,33.33,33.33,0.006666666666666672,16.0,374.57666666666665,Test avoidance/fade logic; do not back unless reversion is proven.
+12.3,AUS_WIDE_SPREAD_CHAOS,15-30m,MID,VERY_WIDE,84,2,8,0.0,0.0,0.0,0.0,0.0,15.464285714285714,1.1975,Monitor only until more continuity confirms edge.
+12.3,AUS_NEUTRAL_WATCH,30-60m,MID,WIDE,35,3,5,0.0,5.71,5.71,2.86,-0.3657142857142857,6.6571428571428575,6.888,Monitor only until more continuity confirms edge.
+12.0,AUS_NEUTRAL_WATCH,30-60m,HIGH,FAIR,27,3,5,0.0,3.7,3.7,3.7,-0.3444444444444445,4.7407407407407405,190.40740740740742,Monitor only until more continuity confirms edge.
+12.0,AUS_EARLY_OR_MID_STEAM,10-15m,HIGH,WIDE,4,2,3,0.0,25.0,25.0,0.0,-0.75,7.0,210.7725,Test controlled steam-follow entry only when spread/liquidity filters are met.
+11.9,AUS_EARLY_OR_MID_STEAM,30-60m,ELITE,WIDE,28,6,16,0.0,10.71,10.71,7.14,-0.43928571428571433,8.642857142857142,738.1171428571428,Test controlled steam-follow entry only when spread/liquidity filters are met.
+11.7,AUS_WIDE_SPREAD_CHAOS,15-30m,HIGH,VERY_WIDE,67,4,17,0.0,5.97,6.25,6.25,-0.15468749999999998,16.313432835820894,150.41014925373133,Monitor only until more continuity confirms edge.
+11.7,AUS_WIDE_SPREAD_CHAOS,15-30m,LOW,VERY_WIDE,80,1,5,0.0,1.25,1.25,2.5,0.00625,16.8,0.0,Monitor only until more continuity confirms edge.
+11.5,AUS_WIDE_SPREAD_CHAOS,5-10m,HIGH,VERY_WIDE,6,1,6,0.0,33.33,33.33,33.33,-0.08333333333333333,18.5,66.48,Monitor only until more continuity confirms edge.
+11.3,AUS_NEUTRAL_WATCH,30-60m,MID,FAIR,23,1,1,0.0,0.0,0.0,0.0,0.0,3.0,19.59,Monitor only until more continuity confirms edge.
+11.3,AUS_EARLY_OR_MID_STEAM,60-120m,MID,WIDE,26,6,8,0.0,11.54,11.54,3.85,-0.12307692307692306,9.076923076923077,24.49230769230769,Test controlled steam-follow entry only when spread/liquidity filters are met.
+11.0,AUS_NEUTRAL_WATCH,120m+,ELITE,WIDE,18,2,5,0.0,11.11,11.11,11.11,0.7777777777777778,8.88888888888889,326.86777777777775,Monitor only until more continuity confirms edge.
+10.4,AUS_WIDE_SPREAD_CHAOS,30-60m,LOW,BROKEN,84,2,6,0.0,1.19,1.19,1.19,0.0005952380952380984,40.773809523809526,0.0,Monitor only until more continuity confirms edge.
+10.3,AUS_LOW_LIQUIDITY_NOISE,30-60m,LOW,WIDE,28,2,2,0.0,0.0,0.0,0.0,-0.5,6.214285714285714,0.0,Monitor only until more continuity confirms edge.
+10.2,AUS_EARLY_OR_MID_STEAM,120m+,HIGH,WIDE,26,3,7,0.0,3.85,3.85,3.85,-0.5,8.076923076923077,126.39653846153846,Test controlled steam-follow entry only when spread/liquidity filters are met.
+10.0,AUS_FAVOURITE_DRIFT_RISK,0-2m,ELITE,TIGHT,7,6,6,0.0,0.0,0.0,,0.0,1.7142857142857142,9293.334285714285,Test avoidance/fade logic; do not back unless reversion is proven.
+9.5,AUS_NEUTRAL_WATCH,30-60m,ELITE,TIGHT,3,2,2,0.0,0.0,0.0,0.0,-0.6666666666666666,1.6666666666666667,1370.1066666666666,Monitor only until more continuity confirms edge.
+9.3,AUS_EARLY_OR_MID_STEAM,60-120m,HIGH,WIDE,15,5,9,0.0,6.67,7.14,7.14,-0.6214285714285713,9.266666666666667,88.78866666666666,Test controlled steam-follow entry only when spread/liquidity filters are met.
+9.1,AUS_WIDE_SPREAD_CHAOS,10-15m,MID,BROKEN,17,1,4,0.0,17.65,17.65,35.29,-0.029411764705882353,39.05882352941177,1.07,Monitor only until more continuity confirms edge.
+8.9,AUS_LOW_LIQUIDITY_NOISE,15-30m,LOW,WIDE,16,1,1,0.0,0.0,0.0,0.0,-0.3125,6.0,0.0,Monitor only until more continuity confirms edge.
+8.8,AUS_EARLY_OR_MID_STEAM,30-60m,ELITE,FAIR,10,3,5,0.0,0.0,0.0,0.0,-1.0699999999999998,4.9,459.14000000000004,Test controlled steam-follow entry only when spread/liquidity filters are met.
+8.4,AUS_EARLY_OR_MID_STEAM,30-60m,HIGH,FAIR,3,2,2,0.0,0.0,0.0,0.0,-0.6666666666666666,4.0,211.25666666666666,Test controlled steam-follow entry only when spread/liquidity filters are met.
+8.3,AUS_WIDE_SPREAD_CHAOS,15-30m,MID,BROKEN,69,2,7,0.0,0.0,0.0,0.0,0.0,47.130434782608695,1.2252173913043478,Monitor only until more continuity confirms edge.
+8.3,AUS_WIDE_SPREAD_CHAOS,120m+,ELITE,BROKEN,30,2,4,0.0,16.67,16.67,13.33,-0.03333333333333333,44.43333333333333,390.79333333333335,Monitor only until more continuity confirms edge.
+8.1,AUS_EARLY_OR_MID_STEAM,60-120m,ELITE,FAIR,5,1,3,0.0,0.0,0.0,0.0,0.0,5.0,1021.926,Test controlled steam-follow entry only when spread/liquidity filters are met.
+8.0,AUS_EARLY_OR_MID_STEAM,60-120m,HIGH,FAIR,4,2,2,0.0,0.0,0.0,0.0,-1.25,5.0,108.7675,Test controlled steam-follow entry only when spread/liquidity filters are met.
+7.6,AUS_EARLY_OR_MID_STEAM,15-30m,HIGH,FAIR,1,1,1,0.0,0.0,0.0,0.0,-0.20000000000000107,5.0,219.12,Test controlled steam-follow entry only when spread/liquidity filters are met.
+7.5,AUS_LOW_LIQUIDITY_NOISE,60-120m,LOW,WIDE,17,1,1,0.0,0.0,0.0,0.0,0.0,9.0,0.0,Monitor only until more continuity confirms edge.
+7.4,AUS_EARLY_OR_MID_STEAM,120m+,MID,WIDE,5,2,2,0.0,0.0,0.0,0.0,-0.5,6.4,17.56,Test controlled steam-follow entry only when spread/liquidity filters are met.
+7.4,AUS_NEUTRAL_WATCH,15-30m,MID,WIDE,3,1,1,0.0,0.0,0.0,0.0,0.0,6.0,2.26,Monitor only until more continuity confirms edge.
+7.1,AUS_EARLY_OR_MID_STEAM,0-2m,ELITE,WIDE,6,4,6,0.0,0.0,0.0,0.0,-0.86,7.333333333333333,1740.8266666666666,Test controlled steam-follow entry only when spread/liquidity filters are met.
+7.1,AUS_LOW_LIQUIDITY_NOISE,5-10m,LOW,WIDE,1,1,1,0.0,0.0,0.0,0.0,0.0,6.0,0.0,Monitor only until more continuity confirms edge.
+5.8,AUS_WIDE_SPREAD_CHAOS,15-30m,LOW,BROKEN,48,1,3,0.0,0.0,0.0,0.0,-0.002083333333333326,39.666666666666664,0.0,Monitor only until more continuity confirms edge.
+5.7,AUS_WIDE_SPREAD_CHAOS,5-10m,ELITE,BROKEN,16,2,5,0.0,12.5,12.5,12.5,-0.45499999999999996,38.5625,290.4725,Monitor only until more continuity confirms edge.
+5.7,AUS_WIDE_SPREAD_CHAOS,10-15m,HIGH,BROKEN,6,1,2,0.0,16.67,16.67,16.67,-0.3366666666666666,31.166666666666668,217.235,Monitor only until more continuity confirms edge.
+5.6,AUS_WIDE_SPREAD_CHAOS,60-120m,ELITE,BROKEN,7,2,3,0.0,14.29,16.67,16.67,-1.008333333333333,29.428571428571427,815.8371428571428,Monitor only until more continuity confirms edge.
+5.6,AUS_FAVOURITE_DRIFT_RISK,10-15m,HIGH,WIDE,1,1,1,0.0,0.0,0.0,0.0,-0.040000000000000036,9.0,191.99,Test avoidance/fade logic; do not back unless reversion is proven.
+5.5,AUS_WIDE_SPREAD_CHAOS,0-2m,ELITE,VERY_WIDE,14,2,8,0.0,7.14,8.33,8.33,-0.47500000000000003,17.071428571428573,1393.4950000000001,Monitor only until more continuity confirms edge.
+5.4,AUS_EARLY_OR_MID_STEAM,120m+,ELITE,WIDE,3,2,2,0.0,0.0,0.0,0.0,-0.6666666666666666,10.0,330.26,Test controlled steam-follow entry only when spread/liquidity filters are met.
+5.1,AUS_EARLY_OR_MID_STEAM,5-10m,HIGH,WIDE,1,1,1,0.0,0.0,0.0,0.0,-14.0,10.0,66.48,Test controlled steam-follow entry only when spread/liquidity filters are met.
+5.0,AUS_WIDE_SPREAD_CHAOS,10-15m,MID,VERY_WIDE,25,1,5,0.0,0.0,0.0,0.0,-0.2,15.96,1.07,Monitor only until more continuity confirms edge.
+4.5,AUS_WIDE_SPREAD_CHAOS,10-15m,LOW,VERY_WIDE,25,1,5,0.0,0.0,0.0,0.0,0.0,17.0,0.0,Monitor only until more continuity confirms edge.
+4.1,AUS_WIDE_SPREAD_CHAOS,15-30m,HIGH,BROKEN,20,3,5,0.0,5.0,5.88,5.88,-0.002941176470588251,49.7,103.06800000000001,Monitor only until more continuity confirms edge.
+2.1,AUS_WIDE_SPREAD_CHAOS,5-10m,LOW,VERY_WIDE,5,1,5,0.0,0.0,0.0,0.0,0.0,17.0,0.0,Monitor only until more continuity confirms edge.
+1.8,AUS_WIDE_SPREAD_CHAOS,10-15m,LOW,BROKEN,15,1,3,0.0,0.0,0.0,0.0,0.0,39.0,0.0,Monitor only until more continuity confirms edge.
+1.6,AUS_WIDE_SPREAD_CHAOS,30-60m,ELITE,BROKEN,13,1,2,0.0,0.0,0.0,0.0,-0.007692307692307665,30.23076923076923,459.89076923076925,Monitor only until more continuity confirms edge.
+0.4,AUS_WIDE_SPREAD_CHAOS,5-10m,LOW,BROKEN,3,1,3,0.0,0.0,0.0,0.0,0.0,39.0,0.0,Monitor only until more continuity confirms edge.
+0.4,AUS_WIDE_SPREAD_CHAOS,5-10m,MID,BROKEN,3,1,3,0.0,0.0,0.0,0.0,-0.2833333333333332,39.0,4.22,Monitor only until more continuity confirms edge.
+0.2,AUS_WIDE_SPREAD_CHAOS,15-30m,ELITE,BROKEN,2,1,1,0.0,0.0,0.0,0.0,0.0,32.0,462.7,Monitor only until more continuity confirms edge.
+0.2,AUS_WIDE_SPREAD_CHAOS,2-5m,ELITE,BROKEN,2,1,2,0.0,0.0,0.0,0.0,-0.7100000000000002,36.5,310.94,Monitor only until more continuity confirms edge.
+0.1,AUS_FAVOURITE_DRIFT_RISK,2-5m,ELITE,VERY_WIDE,1,1,1,0.0,0.0,0.0,0.0,-0.56,24.0,355.15,Test avoidance/fade logic; do not back unless reversion is proven.

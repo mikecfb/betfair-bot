@@ -1,0 +1,33 @@
+UK/IRE Delayed Entry Replay Lab v16.10 Test Results
+
+Unit test:
+- unittest discover: PASS
+
+Runtime test against supplied project files:
+- trade_replay_detail.csv rows: 1396
+- trade_replay_summary.csv rows: 93
+- trade_lifecycle_detail.csv rows: 93
+- output JSON validity: PASS (strict allow_nan=False)
+- generated replay CSV: PASS
+- generated delay summary CSV: PASS
+- generated segment summary CSV: PASS
+
+Key runtime finding:
+- 0s baseline avg final ticks: -0.312
+- 0s baseline target-first rate: 23.66%
+- 0s baseline stop-first rate: 68.82%
+- Best delay by delay_score: 30s
+- Best delay avg final ticks: 0.228
+- Best delay target-first rate: 52.17%
+- Best delay stop-first rate: 33.7%
+
+Interpretation:
+- On the supplied replay paths, immediate entry performs poorly.
+- A delayed-entry confirmation test improves final tick profile and greatly reduces stop-first behaviour.
+- This supports Phase 2 research: do not enter at first detection; replay and validate delayed/persistent structure first.
+
+Safety:
+- No API calls.
+- No live betting.
+- No paper-trade state changes.
+- No database modifications.

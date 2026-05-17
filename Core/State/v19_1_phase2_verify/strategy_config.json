@@ -1,0 +1,12 @@
+{
+  "market_router_v19_1": {
+    "enabled": true,
+    "global_market_book_budget_per_cycle": 16,
+    "max_hot_replay_markets": 6,
+    "max_execution_window_markets": 2,
+    "min_discovery_markets_per_cycle": 4,
+    "min_watchlist_markets_per_cycle": 2,
+    "minimum_loop_sleep_seconds": 4,
+    "fallback_poll_all_if_no_replay_priority": false
+  }
+}

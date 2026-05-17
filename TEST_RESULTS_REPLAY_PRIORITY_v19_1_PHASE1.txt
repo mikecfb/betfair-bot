@@ -1,0 +1,14 @@
+Replay Priority Scoring Layer v19.1 Phase 1 Test Results
+
+Smoke run: PASS
+Python compile: PASS
+Static API/order-placement scan: PASS
+Isolated verifier database: PASS
+No access to live betfair_trading_lab.db during verification: PASS
+Replay priority scores generated: PASS
+Market summary generated: PASS
+Research-only safety flags generated: PASS
+
+Correction note:
+The original verifier incorrectly used betfair_trading_lab.db as its sample database path.
+This repaired verifier creates Core/State/v19_1_phase1_verify/sample_replay_priority_verify.db only and refuses to delete any non-verifier database path.

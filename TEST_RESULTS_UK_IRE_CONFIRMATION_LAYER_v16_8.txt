@@ -1,0 +1,26 @@
+UK/IRE Behaviour Confirmation Layer v16.8 Test Results
+
+1) Unit test
+Command: PYTHONPATH=. python -m unittest tests/test_confirmation_layer.py
+Result: PASS
+
+2) Syntax/compile check
+Command: python -m py_compile uk_ire_confirmation_layer_v16_8/confirmation_layer.py run_uk_ire_confirmation_layer_v16_8.py
+Result: PASS
+
+3) Real uploaded UK/IRE outcome validation run
+Input: quality_outcome_validation_detail.csv
+Rows analysed: 5000
+Confirmed paper-watch candidates: 1175
+Wait-for-confirmation candidates: 3719
+Blocked market-structure candidates: 106
+Confirmed pool target_1_rate: 70.98%
+Confirmed pool first_target_rate: 37.62%
+Blocked pool avg_final_ticks: -5.66
+Result: PASS
+
+4) JSON validity
+Output recommendations file was written with allow_nan=False.
+Result: PASS
+
+Safety: Research-only. No API calls. No betting. No database writes. No scanner config changes.

@@ -42,6 +42,15 @@ except Exception:
     update_hotlist_from_scan = None
     get_adaptive_sleep_seconds = None
 
+# v19.1 Phase 2 Market Router support.
+# Additive safety layer: the router decides which discovered markets are due
+# for book polling. It does not call Betfair directly and does not place orders.
+try:
+    from Engines.market_router_v19_1 import route_markets_for_scan, get_router_recommended_sleep_seconds
+except Exception:
+    route_markets_for_scan = None
+    get_router_recommended_sleep_seconds = None
+
 # v14.2 Regional Collection Mode support
 try:
     from regional_collection_mode_v14_2 import build_regional_collection_outputs
@@ -800,14 +809,36 @@ def run_scan(trading) -> pd.DataFrame:
     try:
         markets = find_upcoming_markets(trading, cfg)
         counters["markets_found"] = len(markets)
-        books = list_market_books_chunked(trading, cfg, [m.market_id for m in markets]) if markets else []
+
+        # v19.1 Phase 2: market-level routing between discovery and book acquisition.
+        # This preserves the global scanner loop while making each market prove it is
+        # due for this cycle's telemetry budget before we request market books.
+        routed_markets = markets
+        router_status: Dict[str, Any] = {}
+        if route_markets_for_scan is not None:
+            try:
+                routed_markets, router_status = route_markets_for_scan(markets, cfg, PROJECT_ROOT)
+                print(
+                    "Market router v19.1: "
+                    f"selected {router_status.get('markets_selected_for_poll', len(routed_markets))}/"
+                    f"{router_status.get('markets_seen', len(markets))} markets; "
+                    f"tiers={router_status.get('selected_tier_counts', {})}; "
+                    f"utilisation={router_status.get('cadence_utilisation_percent', 'n/a')}%"
+                )
+            except Exception as exc:
+                # Safe fallback: if routing fails, keep the previous scanner behaviour.
+                print(f"Market router v19.1 warning: {exc}; falling back to polling discovered markets")
+                routed_markets = markets
+
+        books = list_market_books_chunked(trading, cfg, [m.market_id for m in routed_markets]) if routed_markets else []
         counters["markets_booked"] = len(books)
         book_map = {b.market_id: b for b in books}
+
 
         latest_prices: Dict[Tuple[str, int], float] = {}
         candidates: List[Dict[str, Any]] = []
 
-        for market in markets:
+        for market in routed_markets:
             book = book_map.get(market.market_id)
             if not book:
                 continue
@@ -1138,6 +1169,12 @@ def _main_loop():
                 sleep_seconds = int(get_adaptive_sleep_seconds(CONFIG_FILE))
             except Exception as exc:
                 print(f"Adaptive cadence warning: {exc}")
+        if get_router_recommended_sleep_seconds is not None:
+            try:
+                router_sleep = int(get_router_recommended_sleep_seconds(PROJECT_ROOT, sleep_seconds))
+                sleep_seconds = max(1, min(int(sleep_seconds), router_sleep))
+            except Exception as exc:
+                print(f"Market router cadence warning: {exc}")
         print(f"Next scan in {sleep_seconds}s")
         time.sleep(max(1, sleep_seconds))
 

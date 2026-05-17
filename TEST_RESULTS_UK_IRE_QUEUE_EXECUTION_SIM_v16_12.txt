@@ -1,0 +1,29 @@
+Betfair v16.12 UK/IRE Queue-Aware Execution Simulator
+
+Smoke test: PASS
+Verify script: PASS
+API compliance check: PASS
+Input files used:
+- trade_replay_detail.csv
+- trade_replay_summary.csv
+- trade_lifecycle_detail.csv
+- uk_ire_delayed_entry_replay_v16_10.csv
+- uk_ire_delay_summary_v16_10.csv
+- uk_ire_delay_segment_summary_v16_10.csv
+
+Rows processed in queue simulation: 1638
+Unique delayed replay rows: 546
+
+Key result from test data:
+- Status: EDGE_MOSTLY_DESTROYED_BY_QUEUE_EXECUTION
+- Best base queue delay: 30s
+- Best base queue avg net realistic ticks: -0.4595
+- Base queue executable pool rows: 137
+- Base queue executable pool trades: 36
+- Base queue executable pool avg net ticks: 1.102547
+- Compliance: PASS_RESEARCH_ONLY
+
+Honest interpretation:
+The general strategy does not survive strict queue-aware assumptions as a broad pool.
+A smaller executable candidate pool survives in research mode, but requires walk-forward validation
+and much larger sample size before any paper-trade gate change.
