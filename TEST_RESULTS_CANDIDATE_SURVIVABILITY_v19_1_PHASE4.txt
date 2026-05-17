@@ -1,0 +1,13 @@
+Candidate Survivability & Progressive Confidence v19.1 Phase 4 Test Results
+
+Smoke verification: PASS
+Python parse: PASS
+Isolated SQLite sample DB: PASS
+Research-only safety flags: PASS
+No order-placement pattern scan: PASS
+Progressive state exports generated: PASS
+Filter analysis export generated: PASS
+Events export generated: PASS
+
+Honest result:
+Phase 4 adds a research-only progressive confidence/survivability layer. It preserves existing paper-trade and execution gates while retaining behavioural signal that would previously vanish after binary rejection filters.

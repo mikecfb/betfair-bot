@@ -1,0 +1,14 @@
+v19.1 Scanner Sleep Governance Patch Test Results
+
+Python compile: PASS
+Static integration scan: PASS
+Old restrictive min(baseline, router) sleep pattern removed: PASS
+Router/elasticity governance resolver present: PASS
+Stale-status fallback guard present: PASS
+Config stale guard present: PASS
+
+Research-only safety:
+- no order placement added
+- no API calls added
+- no DB schema changes added
+- scanner loop preserved

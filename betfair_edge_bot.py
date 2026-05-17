@@ -51,6 +51,15 @@ except Exception:
     route_markets_for_scan = None
     get_router_recommended_sleep_seconds = None
 
+
+# v19.1 Phase 4 Candidate Survivability support.
+# Research-only shadow/progressive confidence layer: records emerging states without
+# changing paper-trading gates or placing orders.
+try:
+    from Engines.candidate_survivability_v19_1 import run_candidate_survivability
+except Exception:
+    run_candidate_survivability = None
+
 # v14.2 Regional Collection Mode support
 try:
     from regional_collection_mode_v14_2 import build_regional_collection_outputs
@@ -1103,6 +1112,23 @@ def run_scan(trading) -> pd.DataFrame:
             except Exception as exc:
                 print(f"Hotlist scanner intelligence warning: {exc}")
 
+
+        # v19.1 Phase 4: progressive survivability/confidence shadow states.
+        # This deliberately does not loosen candidate gates or open paper trades; it
+        # preserves behavioural telemetry that would otherwise vanish after binary
+        # rejection filters.
+        if run_candidate_survivability is not None:
+            try:
+                surv_status = run_candidate_survivability(root=PROJECT_ROOT, db_path=DB_FILENAME, scan_time_utc=scan_time_str)
+                print(
+                    "Candidate survivability v19.1: "
+                    f"{surv_status.get('survivability_candidates', 0)} progressive states; "
+                    f"blocked={surv_status.get('quality_blocked', 0)}; "
+                    f"rows={surv_status.get('rows_scored', 0)}"
+                )
+            except Exception as exc:
+                print(f"Candidate survivability warning: {exc}")
+
         df = pd.DataFrame(candidates)
         if not df.empty:
             df = df.sort_values(["edge_score", "fill_score"], ascending=False)
@@ -1129,6 +1155,89 @@ def run_scan(trading) -> pd.DataFrame:
 
     finally:
         conn.close()
+
+
+
+def _safe_int(value: Any, default: int) -> int:
+    try:
+        return int(value)
+    except Exception:
+        return int(default)
+
+
+def _load_json_file(path: Path) -> Dict[str, Any]:
+    try:
+        if not path.exists():
+            return {}
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _status_age_seconds(status: Dict[str, Any]) -> Optional[float]:
+    raw = status.get("generated_utc") if isinstance(status, dict) else None
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return max(0.0, (datetime.now(timezone.utc) - dt).total_seconds())
+    except Exception:
+        return None
+
+
+def resolve_v19_1_sleep_seconds(cfg: Dict[str, Any], baseline_sleep_seconds: int) -> int:
+    """Resolve scanner loop sleep using v19.1 router/elasticity governance.
+
+    v16.3 hotlist cadence remains the fallback baseline. v19.1 router/elasticity
+    becomes authoritative only when its status is fresh, enabled, and not in safe
+    mode. This prevents stale routing telemetry from slowing or accelerating the
+    live scanner incorrectly.
+    """
+    baseline = max(1, _safe_int(baseline_sleep_seconds, _safe_int(cfg.get("scan_interval_seconds", 60), 60)))
+
+    router_cfg = cfg.get("market_router_v19_1", {}) if isinstance(cfg.get("market_router_v19_1", {}), dict) else {}
+    elasticity_cfg = cfg.get("cadence_elasticity_v19_1", {}) if isinstance(cfg.get("cadence_elasticity_v19_1", {}), dict) else {}
+
+    min_sleep = max(
+        1,
+        _safe_int(router_cfg.get("minimum_loop_sleep_seconds", elasticity_cfg.get("min_interval_seconds", 4)), 4),
+    )
+    max_sleep = max(
+        min_sleep,
+        _safe_int(elasticity_cfg.get("max_interval_seconds", router_cfg.get("base_loop_sleep_seconds", 300)), 300),
+    )
+    stale_after_seconds = max(30, _safe_int(router_cfg.get("status_stale_after_seconds", 300), 300))
+
+    if get_router_recommended_sleep_seconds is None:
+        return max(min_sleep, min(max_sleep, baseline))
+
+    status_path = PROJECT_ROOT / "Exports" / "MarketRouter_v19_1" / "market_router_status_v19_1.json"
+    status = _load_json_file(status_path)
+    age = _status_age_seconds(status)
+
+    if not status:
+        return max(min_sleep, min(max_sleep, baseline))
+    if age is not None and age > stale_after_seconds:
+        print(f"v19.1 cadence governance fallback: router status stale ({int(age)}s old); using baseline {baseline}s")
+        return max(min_sleep, min(max_sleep, baseline))
+    if bool(status.get("safe_mode", False)):
+        print(f"v19.1 cadence governance fallback: router safe_mode=true; using baseline {baseline}s")
+        return max(min_sleep, min(max_sleep, baseline))
+    if not bool(status.get("enabled", True)):
+        return max(min_sleep, min(max_sleep, baseline))
+
+    try:
+        governed = _safe_int(get_router_recommended_sleep_seconds(PROJECT_ROOT, baseline), baseline)
+    except Exception as exc:
+        print(f"v19.1 cadence governance warning: {exc}; using baseline {baseline}s")
+        return max(min_sleep, min(max_sleep, baseline))
+
+    governed = max(min_sleep, min(max_sleep, governed))
+    if governed != baseline:
+        print(f"v19.1 cadence governance: baseline={baseline}s, router/elasticity={governed}s, final={governed}s")
+    return governed
 
 
 def main():
@@ -1163,18 +1272,17 @@ def _main_loop():
             print(f"Error during scan: {exc}")
 
         cfg = load_config()
-        sleep_seconds = int(cfg["scan_interval_seconds"])
+        baseline_sleep_seconds = int(cfg["scan_interval_seconds"])
         if get_adaptive_sleep_seconds is not None:
             try:
-                sleep_seconds = int(get_adaptive_sleep_seconds(CONFIG_FILE))
+                baseline_sleep_seconds = int(get_adaptive_sleep_seconds(CONFIG_FILE))
             except Exception as exc:
                 print(f"Adaptive cadence warning: {exc}")
-        if get_router_recommended_sleep_seconds is not None:
-            try:
-                router_sleep = int(get_router_recommended_sleep_seconds(PROJECT_ROOT, sleep_seconds))
-                sleep_seconds = max(1, min(int(sleep_seconds), router_sleep))
-            except Exception as exc:
-                print(f"Market router cadence warning: {exc}")
+
+        # v19.1 Phase 3 integration: the router/elasticity layer governs the
+        # final scanner sleep when fresh and healthy. v16.3 remains fallback.
+        sleep_seconds = resolve_v19_1_sleep_seconds(cfg, baseline_sleep_seconds)
+
         print(f"Next scan in {sleep_seconds}s")
         time.sleep(max(1, sleep_seconds))
 

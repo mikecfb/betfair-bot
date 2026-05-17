@@ -135,7 +135,8 @@
     "fallback_poll_all_if_no_replay_priority": true,
     "base_loop_sleep_seconds": 60,
     "minimum_loop_sleep_seconds": 4,
-    "api_budget_note": "v19.1 Phase 2 additive per-market routing. Router does not call Betfair and never places orders."
+    "api_budget_note": "v19.1 Phase 2 additive per-market routing. Router does not call Betfair and never places orders.",
+    "status_stale_after_seconds": 300
   },
   "cadence_elasticity_v19_1": {
     "enabled": true,
@@ -164,5 +165,21 @@
     "api_burst_smoothing_enabled": true,
     "global_stability_priority": true,
     "api_compliance_priority": true
+  },
+  "candidate_survivability_v19_1": {
+    "enabled": true,
+    "max_rows_per_scan": 500,
+    "state_export_tail_rows": 25000,
+    "analysis_lookback_scans": 12,
+    "progressive_min_score": 30.0,
+    "emerging_min_score": 40.0,
+    "viable_watch_min_score": 55.0,
+    "execution_shadow_min_score": 70.0,
+    "max_shadow_spread_ticks": 8,
+    "max_shadow_minutes_to_start": 240.0,
+    "min_shadow_total_matched": 250.0,
+    "discovery_mode_more_permissive": true,
+    "paper_trade_gate_unchanged": true,
+    "research_only_note": "Progressive candidate states only. Does not place orders and does not open paper trades."
   }
 }
