@@ -60,6 +60,14 @@ try:
 except Exception:
     run_candidate_survivability = None
 
+# v19.1 Phase 5 Signal Maturation Intelligence support.
+# Research-only transition modelling; does not call Betfair, loosen execution
+# gates, open paper trades, or place orders.
+try:
+    from Engines.signal_maturation_v19_1 import run_signal_maturation
+except Exception:
+    run_signal_maturation = None
+
 # v14.2 Regional Collection Mode support
 try:
     from regional_collection_mode_v14_2 import build_regional_collection_outputs
@@ -1128,6 +1136,23 @@ def run_scan(trading) -> pd.DataFrame:
                 )
             except Exception as exc:
                 print(f"Candidate survivability warning: {exc}")
+
+        # v19.1 Phase 5: signal maturation transition modelling.
+        # This is deliberately research-only. It observes whether retained
+        # behavioural pressure is maturing into cleaner execution structure, but
+        # it does not change paper-trade gates or execution eligibility.
+        if run_signal_maturation is not None:
+            try:
+                mat_status = run_signal_maturation(root=PROJECT_ROOT, scan_time_utc=scan_time_str)
+                print(
+                    "Signal maturation v19.1: "
+                    f"rows={mat_status.get('rows_scored', 0)}; "
+                    f"stages={mat_status.get('maturation_stage_counts', {})}; "
+                    f"exec_ready={mat_status.get('execution_readiness_candidates', 0)}; "
+                    f"false_maturation={mat_status.get('false_maturation_warnings', 0)}"
+                )
+            except Exception as exc:
+                print(f"Signal maturation warning: {exc}")
 
         df = pd.DataFrame(candidates)
         if not df.empty:

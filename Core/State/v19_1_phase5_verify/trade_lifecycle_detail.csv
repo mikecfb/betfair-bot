@@ -1,0 +1,2 @@
+trade_id,actual_result,entry_spread_ticks_seen,entry_total_matched_seen,max_adverse_ticks,path_type
+1,TARGET_HIT,1,10000,0,FAST_CLEAN_TARGET

@@ -1,0 +1,6 @@
+{
+  "signal_maturation_v19_1": {
+    "enabled": true,
+    "max_rows_per_run": 50
+  }
+}
