@@ -2,7 +2,7 @@ from __future__ import annotations
 
 """
 Betfair Research Platform v19.1 Phase 2
-Market Routing & Per-Market Cadence Allocation
+Market Routing & Per-Market Cadence Allocation with Phase 3 Cadence Elasticity
 
 Purpose:
 - Consume Phase 1 replay-priority market summaries.
@@ -24,6 +24,13 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import pandas as pd
+
+# v19.1 Phase 3 cadence elasticity support. Additive and safe: no API calls.
+try:
+    from Engines.cadence_elasticity_v19_1 import apply_cadence_elasticity, get_elasticity_recommended_sleep_seconds
+except Exception:
+    apply_cadence_elasticity = None
+    get_elasticity_recommended_sleep_seconds = None
 
 TOOL = "Market Router v19.1 Phase 2"
 MODE = "RESEARCH_ONLY_NO_LIVE_BETTING"
@@ -582,6 +589,18 @@ def route_markets_for_scan(markets: List[Any], runtime_cfg: Optional[Dict[str, A
 
     state = load_state(root_path)
     rows = build_route_rows(list(markets), replay_summary, state, cfg)
+
+    # v19.1 Phase 3: adaptive cadence elasticity.
+    # This adjusts per-market eligibility intervals and continuity telemetry before
+    # final market selection. If it fails, Phase 2 routing continues unchanged.
+    elasticity_status: Dict[str, Any] = {}
+    if apply_cadence_elasticity is not None:
+        try:
+            rows, elasticity_status = apply_cadence_elasticity(rows, cfg, runtime_cfg, root_path)
+        except Exception as exc:
+            log(f"CADENCE_ELASTICITY_FAILED continuing_phase2_routing error={exc}")
+            elasticity_status = {"error": str(exc), "fallback": "phase2_routing_without_elasticity"}
+
     selected_markets, selected_rows = select_due_markets(list(markets), rows, cfg)
     state = update_state_after_selection(state, selected_rows)
     save_state(state)
@@ -591,6 +610,19 @@ def route_markets_for_scan(markets: List[Any], runtime_cfg: Optional[Dict[str, A
     for row in rows:
         row["selected_for_poll"] = row.get("market_id") in selected_ids
     status = build_status(rows, selected_rows, cfg)
+    if elasticity_status:
+        status["cadence_elasticity"] = {
+            "enabled": bool(elasticity_status.get("enabled", False)),
+            "phase": elasticity_status.get("phase"),
+            "markets_due_after_elasticity": elasticity_status.get("markets_due_after_elasticity"),
+            "elastic_action_counts": elasticity_status.get("elastic_action_counts", {}),
+            "continuity_degradation_events": elasticity_status.get("continuity_degradation_events"),
+            "avg_snapshot_continuity_density": elasticity_status.get("avg_snapshot_continuity_density"),
+            "avg_replay_fragmentation_risk": elasticity_status.get("avg_replay_fragmentation_risk"),
+            "burst_markets_this_cycle": elasticity_status.get("burst_markets_this_cycle"),
+            "burst_deferred_count": elasticity_status.get("burst_deferred_count"),
+            "status_json": str(root_path / "Exports" / "CadenceElasticity_v19_1" / "cadence_elasticity_status_v19_1.json"),
+        }
     write_json(STATUS_JSON, status)
     append_csv(DECISIONS_CSV, rows)
     append_csv(EVENTS_CSV, event_rows_from_decisions(rows))
@@ -602,7 +634,13 @@ def get_router_recommended_sleep_seconds(root: Path | str = ROOT, default: int =
     status = load_json(root_path / "Exports" / "MarketRouter_v19_1" / "market_router_status_v19_1.json")
     if not status:
         return int(default)
-    return safe_int(status.get("recommended_loop_sleep_seconds"), int(default))
+    router_sleep = safe_int(status.get("recommended_loop_sleep_seconds"), int(default))
+    if get_elasticity_recommended_sleep_seconds is not None:
+        try:
+            return int(get_elasticity_recommended_sleep_seconds(root_path, router_sleep))
+        except Exception as exc:
+            log(f"ELASTICITY_SLEEP_READ_FAILED error={exc}")
+    return router_sleep
 
 
 def main() -> None:

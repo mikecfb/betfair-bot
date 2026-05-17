@@ -136,5 +136,33 @@
     "base_loop_sleep_seconds": 60,
     "minimum_loop_sleep_seconds": 4,
     "api_budget_note": "v19.1 Phase 2 additive per-market routing. Router does not call Betfair and never places orders."
+  },
+  "cadence_elasticity_v19_1": {
+    "enabled": true,
+    "safe_mode": false,
+    "min_escalation_persistence_seconds": 24,
+    "min_downgrade_persistence_seconds": 60,
+    "burst_cooldown_seconds": 90,
+    "hysteresis_score_margin": 6.0,
+    "max_burst_markets_per_cycle": 2,
+    "burst_stagger_seconds": 6,
+    "saturation_soft_percent": 85.0,
+    "saturation_hard_percent": 100.0,
+    "execution_window_min_minutes": 2.0,
+    "execution_window_max_minutes": 12.0,
+    "distant_market_soft_minutes": 120.0,
+    "distant_market_hard_minutes": 180.0,
+    "min_discovery_selected_when_saturated": 4,
+    "watchlist_expansion_multiplier_saturated": 1.6,
+    "discovery_expansion_multiplier_saturated": 1.25,
+    "hot_replay_contraction_multiplier": 0.75,
+    "execution_window_contraction_multiplier": 0.5,
+    "max_interval_seconds": 300,
+    "min_interval_seconds": 4,
+    "continuity_gap_warning_multiplier": 2.5,
+    "fragmentation_high_risk_threshold": 0.72,
+    "api_burst_smoothing_enabled": true,
+    "global_stability_priority": true,
+    "api_compliance_priority": true
   }
 }
