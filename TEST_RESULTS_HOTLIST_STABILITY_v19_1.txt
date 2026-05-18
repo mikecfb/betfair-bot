@@ -1,0 +1,1 @@
+Verification PASS: v19.1 hotlist stability patch reused cached timetable state, reduced rebuild churn, and preserved research-only cadence outputs.
