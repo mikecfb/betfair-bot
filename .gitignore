@@ -31,3 +31,10 @@ Logs/
 certs/
 *.key
 *.crt
+# Runtime research outputs
+regional_collection_status_v14_2.json
+regional_market_quality_summary.csv
+regional_rejection_summary.csv
+regional_research_candidates.csv
+rejection_stats.json
+
