@@ -1,0 +1,31 @@
+Research Report Refresh Orchestrator v19.1 Async Patch Test Results
+
+Build purpose:
+Permanent fix for dashboard timeout caused by blocking subprocess.run calls.
+
+Tests performed:
+1. Python syntax compile: PASS
+   - Tools/research_report_refresh_orchestrator_v19_1.py
+   - Dashboards/research_report_refresh_dashboard_v19_1.py
+   - run_research_report_refresh_orchestrator_v19_1.py
+
+2. Verifier: PASS
+   - required files present
+   - async markers present
+   - safety markers present
+   - forbidden live betting/order/database mutation tokens absent
+
+3. Status-only command: PASS
+   - python run_research_report_refresh_orchestrator_v19_1.py --status
+
+4. Async start dry-run: PASS
+   - python run_research_report_refresh_orchestrator_v19_1.py --start stale --dry-run
+   - returned immediately
+   - wrote refresh_async_job_v19_1.json
+   - worker wrote normal status/history outputs
+
+Safety result:
+PASS. The patch does not modify scanner, cadence, strategy_config, DB schema, DB rows, or live betting logic.
+
+Operational change:
+Dashboard buttons now call --start and return immediately. Long report refreshes run in a normal background Python process while the dashboard polls JSON outputs.

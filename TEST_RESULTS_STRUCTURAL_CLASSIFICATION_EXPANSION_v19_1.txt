@@ -1,0 +1,22 @@
+
+Structural Classification Expansion v19.1
+
+Local package verifier result:
+Verification PASS
+
+Validation checks included:
+- all required files generated
+- all CSVs populated
+- unclassified decomposition populated
+- sub-archetype expectancy summaries populated
+- promotion recommendation outputs populated
+- boundary audit outputs populated
+- coverage improvement outputs populated
+- go/no-go JSON generated
+- repeated runs stable on row count
+- research-only safety flags present
+- provisional classification flag present
+- no Betfair API calls
+- no orders placed
+- no paper trades opened
+- no database row/schema modification

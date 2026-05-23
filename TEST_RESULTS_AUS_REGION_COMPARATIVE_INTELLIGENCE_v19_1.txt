@@ -1,0 +1,32 @@
+PASS exists: Engines/aus_region_comparative_intelligence_v19_1.py
+PASS exists: Dashboards/aus_region_comparative_dashboard_v19_1.py
+PASS exists: run_aus_region_comparative_intelligence_v19_1.py
+PASS exists: Launch_AUS_Region_Comparative_Intelligence_v19_1.bat
+PASS exists: Docs/README_AUS_REGION_COMPARATIVE_INTELLIGENCE_v19_1.md
+PASS syntax: Engines/aus_region_comparative_intelligence_v19_1.py
+PASS syntax: Dashboards/aus_region_comparative_dashboard_v19_1.py
+PASS syntax: run_aus_region_comparative_intelligence_v19_1.py
+PASS safety marker: AUSRegionComparativeIntelligence_v19_1
+PASS safety marker: calls_betfair_api
+PASS safety marker: places_orders
+PASS safety marker: modifies_scanner
+PASS safety marker: modifies_db_schema
+Verification PASS
+--- RUN TEST ---
+regions_seen= ['AUS', 'UK_IE']
+profile_rows= 10
+family_rows= 3
+candidate_summary_rows= 2
+trade_summary_rows= 2
+region_verdicts= {'AUS': {'best_profile': 'INSUFFICIENT_SETTLED_SAMPLE', 'best_profile_pnl': 0.0, 'best_profile_drawdown': 0.0, 'best_profile_trades': 4551, 'readiness_verdict': 'AUS_RESEARCH_ONLY_INSUFFICIENT_SETTLED_SAMPLE'}, 'UK_IE': {'best_profile': 'BALANCED', 'best_profile_pnl': 9.91, 'best_profile_drawdown': 0.0, 'best_profile_trades': 50, 'readiness_verdict': 'UK_IE_BASELINE_CONTINUE_WITH_REGION_GOVERNANCE'}}
+region    profile  trades_allowed  closed_trades  realistic_pnl  worst_drawdown               operational_verdict
+   AUS   BALANCED               0              0           0.00            0.00 NO_QUALIFIED_TRADES_RESEARCH_ONLY
+   AUS   BASELINE            4551              0           0.00            0.00               WATCHLIST_NOT_READY
+   AUS ELITE_ONLY               0              0           0.00            0.00 NO_QUALIFIED_TRADES_RESEARCH_ONLY
+   AUS      LOOSE               0              0           0.00            0.00 NO_QUALIFIED_TRADES_RESEARCH_ONLY
+   AUS     STRICT               0              0           0.00            0.00 NO_QUALIFIED_TRADES_RESEARCH_ONLY
+ UK_IE   BALANCED              50             29           9.91            0.00           PROMISING_REGION_SIGNAL
+ UK_IE   BASELINE            5942           1405       -1387.03        -1385.78    RESEARCH_ONLY_DRAWDOWN_WARNING
+ UK_IE ELITE_ONLY              16             12           3.80            0.00           PROMISING_REGION_SIGNAL
+ UK_IE      LOOSE             160            140        -156.09         -154.84       NEGATIVE_OR_UNPROVEN_REGION
+ UK_IE     STRICT              24             16           5.49            0.00           PROMISING_REGION_SIGNAL

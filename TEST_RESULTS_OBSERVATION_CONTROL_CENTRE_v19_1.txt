@@ -1,0 +1,32 @@
+Observation Control Centre & Longitudinal Data Quality Monitor v19.1
+
+Build date UTC: 2026-05-22T04:04:33.743466Z
+
+Verification:
+PASS exists: Engines/observation_control_centre_v19_1.py
+PASS exists: Dashboards/observation_control_dashboard_v19_1.py
+PASS exists: run_observation_control_centre_v19_1.py
+PASS exists: Launch_Observation_Control_Centre_v19_1.bat
+PASS exists: Docs/README_OBSERVATION_CONTROL_CENTRE_v19_1.md
+PASS syntax: Engines/observation_control_centre_v19_1.py
+PASS syntax: Dashboards/observation_control_dashboard_v19_1.py
+PASS syntax: run_observation_control_centre_v19_1.py
+PASS safety marker: ObservationControlCentre_v19_1
+PASS safety marker: calls_betfair_api
+PASS safety marker: places_orders
+PASS safety marker: modifies_scanner
+PASS safety marker: modifies_cadence
+PASS safety marker: modifies_strategy_config
+PASS safety marker: modifies_db_schema
+Verification PASS
+
+Engine smoke test:
+PASS run_observation_control_centre_v19_1.py --once
+PASS wrote isolated outputs under Exports/ObservationControlCentre_v19_1
+PASS generated freshness, daily performance, sample confidence, data-quality warnings, governance stability, region integrity, summary, plain-English report and longitudinal progression.
+
+Safety:
+PASS no Betfair API imports
+PASS no order-placement calls
+PASS no scanner/cadence/config mutation
+PASS no DB schema operations

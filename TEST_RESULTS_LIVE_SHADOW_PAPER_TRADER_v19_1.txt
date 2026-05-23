@@ -1,0 +1,14 @@
+PASS exists: Engines/live_shadow_paper_trader_v19_1.py
+PASS exists: Dashboards/live_shadow_operational_dashboard_v19_1.py
+PASS exists: run_live_shadow_paper_trader_v19_1.py
+PASS exists: Launch_Live_Shadow_Paper_Trader_v19_1.bat
+PASS exists: Launch_Live_Shadow_Dashboard_v19_1.bat
+PASS exists: Docs/README_LIVE_SHADOW_PAPER_TRADER_v19_1.md
+PASS syntax: Engines/live_shadow_paper_trader_v19_1.py
+PASS syntax: Dashboards/live_shadow_operational_dashboard_v19_1.py
+PASS syntax: run_live_shadow_paper_trader_v19_1.py
+PASS safety: no Betfair order-placement calls found
+PASS safety: engine writes only to Exports/LiveShadowPaperTrader_v19_1
+PASS run: engine completed
+PASS safety flags
+Verification PASS

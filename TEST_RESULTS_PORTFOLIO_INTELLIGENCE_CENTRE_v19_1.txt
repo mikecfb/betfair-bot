@@ -1,0 +1,18 @@
+TEST RESULTS - Portfolio Intelligence Centre v19.1 Plain-English Patch
+
+Verification PASS
+
+Confirmed:
+- Additive files only
+- Dashboard parses successfully
+- No Betfair API import
+- No sqlite import
+- No order-placement text
+- No strategy_config or DB references
+- Streamlit launch helper targets port 8521
+- Command Mode includes actual profit/loss comparison:
+  * Early-stage bot profit/loss
+  * Current advanced bot profit/loss
+  * Change from early to current
+  * Ungoverned and governed profit/loss where export fields exist
+- Missing exports and schema drift handled defensively

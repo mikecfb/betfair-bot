@@ -1,0 +1,21 @@
+
+Forward Stability Validation v19.1
+
+Local package verifier result:
+Verification PASS
+
+Validation checks included:
+- all required files generated
+- all CSVs populated
+- forward holdout outputs populated
+- family stability outputs populated
+- region/regime robustness outputs populated
+- promotion retention outputs populated
+- shadow candidate logs populated
+- go/no-go JSON generated
+- repeated runs stable on row count
+- research-only safety flags present
+- no Betfair API calls
+- no orders placed
+- no paper trades opened
+- no database row/schema modification

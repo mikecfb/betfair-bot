@@ -1,0 +1,34 @@
+v19.1 Phase 1 Expectancy Validation Engine Test Results
+
+Command:
+python Verify_Expectancy_Validation_v19_1.py
+
+Result:
+Verification PASS: v19.1 Phase 1 Expectancy Validation Engine generated deterministic, research-only expectancy outputs.
+
+Additional direct run against bundled fixture:
+python run_expectancy_validation_v19_1.py
+
+Observed summary from bundled sample fixture:
+- rows_scored: 8010
+- outcome_labelled_rows: 5000
+- execution_viable_rows: 2973
+- behaviourally_interesting_rows: 2318
+- decision: NO_GO
+- reason: Insufficient positive execution-realistic expectancy evidence
+- overall_expectancy_ticks_after_costs: approximately -2.392
+- mean_mae_ticks_abs: approximately 3.517
+- median_entry_spread_ticks: approximately 1.0
+- positive_after_costs_rate: approximately 0.232
+
+Safety assertions:
+- calls_betfair_api: false
+- places_orders: false
+- opens_paper_trades: false
+- loosens_execution_gates: false
+- modifies_database_schema: false
+- modifies_database_rows: false
+- research_only: true
+
+Interpretation:
+The verifier proves the phase is deterministic and output-complete. The bundled fixture result is intentionally not presented as proof of edge. It demonstrates the engine's ability to say NO_GO when execution-realistic expectancy evidence is insufficient, which is the whole bloody point.

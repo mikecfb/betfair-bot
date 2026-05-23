@@ -1,0 +1,20 @@
+Research Report Refresh Orchestrator v19.1 - lifecycle state fix
+
+Verification:
+PASS - python Verify_Research_Report_Refresh_Orchestrator_v19_1.py
+
+Syntax:
+PASS - Tools/research_report_refresh_orchestrator_v19_1.py
+PASS - Dashboards/research_report_refresh_dashboard_v19_1.py
+PASS - run_research_report_refresh_orchestrator_v19_1.py
+
+Behaviour checks:
+PASS - --status reports async_job_running=false when no lock/PID exists.
+PASS - stale async launch records are interpreted as ENDED_WITHOUT_COMPLETION_MARKER rather than RUNNING.
+PASS - completed refresh runs now write ASYNC_REFRESH_COMPLETE or ASYNC_REFRESH_FAILED.
+PASS - portfolio refresh is excluded from all/stale refresh because its current runner behaves like a dashboard/server process in this project.
+PASS - --refresh stale --dry-run selects live_shadow, selectivity, aus, observation only.
+PASS - safety markers remain present: no Betfair API call, no order placement, no scanner/cadence/config/DB mutation.
+
+Known limitation:
+The Portfolio Intelligence Centre remains visible as a freshness/status item, but is intentionally not launched by refresh-all/stale controls until it has a verified short-lived --once export mode.

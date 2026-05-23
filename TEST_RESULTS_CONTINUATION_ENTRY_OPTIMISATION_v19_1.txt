@@ -1,1 +1,17 @@
+
+Continuation Quality & Entry Optimisation v19.1
+
+Local package verifier result:
 Verification PASS
+
+Validation checks included:
+- required exports generated
+- CSVs populated with rows
+- archetype grouping outputs populated
+- MAE gate simulation outputs populated
+- continuation scoring outputs populated
+- research-only safety flags present
+- no Betfair API calls
+- no order placement
+- no paper trades opened
+- no database modification

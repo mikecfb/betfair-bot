@@ -1,0 +1,16 @@
+Verification PASS
+
+PASS exists: Tools/architecture_cleanup_manifest_v19_1.py
+PASS exists: Tools/dry_run_architecture_cleanup_v19_1.py
+PASS exists: Tools/apply_architecture_cleanup_v19_1.py
+PASS exists: START_HERE/README_START_HERE_v19_1.md
+PASS exists: START_HERE/Start_Research_Platform_SAFE_v19_1.bat
+PASS exists: Docs/README_ARCHITECTURE_CLEANUP_v19_1.md
+PASS syntax: Tools/architecture_cleanup_manifest_v19_1.py
+PASS syntax: Tools/dry_run_architecture_cleanup_v19_1.py
+PASS syntax: Tools/apply_architecture_cleanup_v19_1.py
+PASS apply guard present: --apply
+PASS apply guard present: shutil.move
+PASS apply guard present: PROTECTED_NAMES
+PASS apply guard present: PROTECTED_TOP_LEVELS
+PASS initial manifest confirms no delete behaviour

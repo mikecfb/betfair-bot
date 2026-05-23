@@ -1,4 +1,7 @@
 {
-  "missing_back_or_lay": 36,
-  "low_market_liquidity": 95
+  "not_shortening": 30,
+  "odds_outside_band": 19,
+  "missing_back_or_lay": 33,
+  "spread_too_wide": 59,
+  "low_market_liquidity": 44
 }

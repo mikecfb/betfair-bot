@@ -1,0 +1,20 @@
+{
+  "expectancy_validation_v19_1": {
+    "enabled": true,
+    "research_only": true,
+    "max_candidate_rows": 20000,
+    "max_outcome_rows": 500000,
+    "commission_rate": 0.02,
+    "assumed_slippage_ticks": 0.5,
+    "default_tick_value": 1.0,
+    "min_archetype_rows_for_confidence": 10,
+    "min_rows_for_go": 100,
+    "min_positive_expectancy_ticks_for_go": 0.05,
+    "max_mean_adverse_ticks_for_go": 1.0,
+    "max_median_entry_spread_for_go": 2.0,
+    "executable_minutes_min": 2.0,
+    "executable_minutes_max": 12.0,
+    "execution_viable_threshold": 65.0,
+    "behaviour_viable_threshold": 55.0
+  }
+}

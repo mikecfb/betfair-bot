@@ -1,0 +1,38 @@
+Longitudinal Data Governance & Baseline Intelligence v19.1 - Test Results
+
+Verification:
+PASS exists: Engines/longitudinal_data_governance_v19_1.py
+PASS exists: Dashboards/longitudinal_data_governance_dashboard_v19_1.py
+PASS exists: Dashboards/portfolio_intelligence_centre_v19_1_data_safe.py
+PASS exists: run_longitudinal_data_governance_v19_1.py
+PASS exists: Launch_Longitudinal_Data_Governance_v19_1.bat
+PASS exists: Docs/README_LONGITUDINAL_DATA_GOVERNANCE_v19_1.md
+PASS syntax: Engines/longitudinal_data_governance_v19_1.py
+PASS syntax: Dashboards/longitudinal_data_governance_dashboard_v19_1.py
+PASS syntax: Dashboards/portfolio_intelligence_centre_v19_1_data_safe.py
+PASS syntax: run_longitudinal_data_governance_v19_1.py
+PASS governance marker: LongitudinalDataGovernance_v19_1
+PASS governance marker: display_raw_nan
+PASS governance marker: valid_for_comparison
+PASS governance marker: Not available
+Verification PASS
+
+Functional run against uploaded export structure:
+PASS engine executed successfully
+PASS wrote isolated outputs to Exports/LongitudinalDataGovernance_v19_1
+PASS detected baseline inventory
+PASS detected comparison validity
+PASS blocked invalid early-stage comparison instead of emitting NaN
+PASS produced plain-English data governance report
+PASS safety flags indicate no Betfair API calls, no order placement, no scanner/cadence/config/DB mutation
+
+Observed test summary:
+findings: 17
+high_severity_findings: 0
+baseline_count: 10
+valid_comparisons: 3
+invalid_comparisons: 1
+raw_nan_dashboard_policy: BLOCK_AND_LABEL
+
+Known limitation:
+This phase explains and blocks invalid baseline comparisons. It does not reconstruct missing early-stage export history.

@@ -1,0 +1,35 @@
+Settlement Resolution Diagnostic & Asynchronous Result Reconciliation v19.2
+
+Build test environment: uploaded V19_2_BUILD_INPUTS.zip extracted in sandbox.
+
+Verification:
+PASS exists: Engines/settlement_resolution_v19_2.py
+PASS exists: run_settlement_resolution_v19_2.py
+PASS exists: Dashboards/settlement_resolution_dashboard_v19_2.py
+PASS exists: Launch_Settlement_Resolution_v19_2.bat
+PASS exists: Launch_Settlement_Resolution_Dashboard_v19_2.bat
+PASS exists: Docs/README_SETTLEMENT_RESOLUTION_v19_2.md
+PASS syntax: Engines/settlement_resolution_v19_2.py
+PASS syntax: run_settlement_resolution_v19_2.py
+PASS syntax: Dashboards/settlement_resolution_dashboard_v19_2.py
+PASS forbidden absent: order placement methods
+PASS marker: SettlementResolution_v19_2
+PASS marker: RESULT_FEED_NOT_AVAILABLE
+PASS marker: MISSING_MARKET_ID
+PASS marker: pending_settlement_queue_v19_2.csv
+PASS marker: Result truth is missing
+Verification PASS
+
+Runtime smoke test:
+python run_settlement_resolution_v19_2.py --once
+PASS
+
+Observed diagnostic result on uploaded sample:
+pending_queue_rows: 49553
+blocked_by_missing_result_feed: 49218
+market_id_population_rate_percent: 100.0
+selection_id_population_rate_percent: 100.0
+result_feed_available: False
+
+Interpretation:
+The main current blocker is not missing market_id or selection_id in the supplied ledgers. The main blocker is missing result truth/result feed input. The package therefore creates a pending settlement queue and labels rows as RESULT_FEED_NOT_AVAILABLE rather than inventing winners.

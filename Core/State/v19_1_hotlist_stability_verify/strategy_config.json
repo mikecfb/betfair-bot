@@ -1,0 +1,23 @@
+{
+  "scan_interval_seconds": 60,
+  "adaptive_scan_scheduler_v16_3": {
+    "enabled": true,
+    "normal_interval_seconds": 60,
+    "hotlist_interval_seconds": 15,
+    "sweet_zone_interval_seconds": 20,
+    "minimum_interval_seconds": 12,
+    "sweet_zone_min_minutes": 5,
+    "sweet_zone_max_minutes": 30,
+    "promotion_threshold": 45,
+    "candidate_threshold": 70,
+    "timetable_cache_enabled": true,
+    "timetable_cache_ttl_seconds": 3600,
+    "timetable_forced_rebuild_seconds": 7200,
+    "timetable_recent_past_minutes": 20,
+    "timetable_future_minutes": 240,
+    "reuse_status_for_sleep_seconds": true,
+    "status_reuse_ttl_seconds": 900,
+    "snapshot_memory_limit_scans": 3,
+    "snapshot_memory_max_rows": 25000
+  }
+}

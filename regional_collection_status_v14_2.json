@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-05-17T20:03:23.753704+00:00",
+  "generated_utc": "2026-05-23T05:21:57.848360+00:00",
   "research_candidates_rows": 20000,
-  "rejection_summary_rows": 23,
-  "market_quality_rows": 7,
+  "rejection_summary_rows": 24,
+  "market_quality_rows": 4,
   "aus_paper_trading_enabled": false,
   "mode": "regional_collection_only",
   "outputs": [

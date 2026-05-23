@@ -1,0 +1,20 @@
+PASS exists: Engines\selectivity_governance_refinement_v19_1.py
+PASS exists: Dashboards\selectivity_governance_dashboard_v19_1.py
+PASS exists: run_selectivity_governance_refinement_v19_1.py
+PASS exists: Launch_Selectivity_Governance_Refinement_v19_1.bat
+PASS exists: Launch_Selectivity_Governance_Dashboard_v19_1.bat
+PASS exists: Docs\README_SELECTIVITY_GOVERNANCE_REFINEMENT_v19_1.md
+PASS syntax: Engines\selectivity_governance_refinement_v19_1.py
+PASS syntax: Dashboards\selectivity_governance_dashboard_v19_1.py
+PASS syntax: run_selectivity_governance_refinement_v19_1.py
+PASS safety flag present: "calls_betfair_api": False
+PASS safety flag present: "places_orders": False
+PASS safety flag present: "modifies_scanner": False
+PASS safety flag present: "modifies_cadence": False
+PASS safety flag present: "modifies_strategy_config": False
+PASS safety flag present: "modifies_db_schema": False
+PASS safety flag present: "writes_production_trade_tables": False
+PASS output/input reference: SelectivityGovernanceRefinement_v19_1
+PASS output/input reference: LiveShadowPaperTrader_v19_1
+PASS output/input reference: selectivity_profile_comparison_v19_1.csv
+PASS output/input reference: daily_selectivity_plain_english_report_v19_1.md

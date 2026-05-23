@@ -1,1 +1,23 @@
+
+Shadow Discovery Paper Trader v19.1 Full Analytics Patch
+
+Local verifier result:
 Verification PASS
+
+Validation checks included:
+- export directory created
+- all required CSV/JSON files generated
+- CSVs populated
+- portfolio ledger populated
+- bankroll curve populated
+- dashboard exports populated
+- go/no-go JSON generated
+- status JSON generated
+- repeated runs deterministic on summary totals and row counts
+- research-only safety flags present
+- no API calls
+- no live betting
+- no order placement
+- no existing paper trader mutation
+- no database/schema changes
+- no scanner/router/cadence/gate modification

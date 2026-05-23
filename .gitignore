@@ -28,3 +28,6 @@ v16_5_payload/
 
 Exports/
 Logs/
+certs/
+*.key
+*.crt

@@ -1,0 +1,6 @@
+Execution Realism Validation v19.1
+
+Local package verifier result:
+Verification PASS
+
+Checks: all exports, latency, slippage, queue, stress, rankings, shadow logs, deterministic row count, research-only flags.
